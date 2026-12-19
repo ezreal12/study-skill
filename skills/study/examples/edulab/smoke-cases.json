@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "iw03b",
+  "note": "Five keyless edulab smoke cases read by scripts/check-edulab-smoke.mjs. Paths are relative to the study skill root.",
+  "cases": [
+    {
+      "moduleId": "math-book",
+      "sample": "examples/solid_prism.js",
+      "request": { "inputPath": "vendor/edulab/skills/edu-math-book/examples/solid_prism.js" },
+      "output": "math-book-solid_prism.html"
+    },
+    {
+      "moduleId": "solid-geometry",
+      "sample": "cube",
+      "request": { "preset": "cube" },
+      "output": "solid-geometry-cube.html"
+    },
+    {
+      "moduleId": "analytic-geometry",
+      "sample": "ellipse_dot_range",
+      "request": { "preset": "ellipse_dot_range" },
+      "output": "analytic-geometry-ellipse-dot-range.html"
+    },
+    {
+      "moduleId": "chem-reaction",
+      "sample": "combustion_ch4",
+      "request": { "preset": "combustion_ch4" },
+      "output": "chem-reaction-combustion-ch4.html"
+    },
+    {
+      "moduleId": "video-preview",
+      "sample": "examples/prism-de/lesson.json",
+      "request": { "inputPath": "vendor/edulab/skills/edu-math-video/lesson/examples/prism-de/lesson.json" },
+      "output": "video-preview-prism-de.html"
+    }
+  ]
+}

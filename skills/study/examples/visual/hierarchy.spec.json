@@ -1,0 +1,63 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "hierarchy-demo",
+  "topic": "visual-demo",
+  "title": "분류 계층 이해: 포함 관계 펼쳐 보기",
+  "language": "ko",
+  "structure": {
+    "type": "hierarchy",
+    "rationale": "상위 분류가 하위 항목을 포함하는 포함·분류 관계이므로 트리 계층이 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "분류 예시 자료", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "상위 분류와 하위 항목의 포함 관계를 말할 수 있다.",
+    "트리에서 노드를 펼치고 선택해 관계 설명을 읽을 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "포함 관계",
+      "explanation": "계층 트리에서 자식 노드는 부모 노드가 가리키는 범위 안에 포함된다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "동물 분류 아래에 포유류가 포함된다", "reason": "포유류는 동물 범위 안에 든다."},
+          {"text": "포유류 아래에 고래가 포함된다", "reason": "고래는 포유류의 한 갈래다."}
+        ],
+        "wrong": [
+          {"text": "동물 전체가 포유류 안에 포함된다", "reason": "포함 방향이 반대다."},
+          {"text": "고래가 식물 분류 아래에 있다", "reason": "서로 다른 계층 갈래에 속한다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {"variables": [], "derived": []},
+  "steps": [
+    {"id": "st1", "title": "전체 분류", "narration": "가장 위 분류 노드에서 시작합니다.", "focus": ["c1"], "patch": [{"target": "view:selectedNode", "value": "root"}, {"target": "view:expanded", "value": ["root"]}]},
+    {"id": "st2", "title": "하위 갈래 펼치기", "narration": "첫 번째 하위 갈래를 펼치고 선택합니다.", "focus": ["c1"], "patch": [{"target": "view:selectedNode", "value": "c1"}, {"target": "view:expanded", "value": ["root", "c1"]}]},
+    {"id": "st3", "title": "더 깊은 항목", "narration": "하위 갈래 아래 항목을 선택해 포함 관계를 확인합니다.", "focus": ["c1"], "patch": [{"target": "view:selectedNode", "value": "c1a"}]}
+  ],
+  "widgets": [
+    {
+      "id": "tree",
+      "type": "hierarchy-tree",
+      "region": "scene",
+      "label": "분류 계층 트리",
+      "bind": {"view": ["selectedNode", "expanded"]},
+      "props": {
+        "nodes": [
+          {"id": "root", "parent": null, "label": "생물 분류", "detail": "가장 큰 분류 범위다."},
+          {"id": "c1", "parent": "root", "label": "동물계", "detail": "동물 범위를 나타낸다."},
+          {"id": "c1a", "parent": "c1", "label": "포유류", "detail": "동물계 안에서 젖을 먹여 키우는 갈래다."},
+          {"id": "c2", "parent": "root", "label": "식물계", "detail": "광합성을 하는 갈래다."}
+        ]
+      }
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

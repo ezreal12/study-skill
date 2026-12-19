@@ -1,0 +1,67 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "cycle-demo",
+  "topic": "visual-demo",
+  "title": "순환 과정 이해: 준비-실행-점검 고리",
+  "language": "ko",
+  "structure": {
+    "type": "cycle",
+    "rationale": "준비 → 실행 → 점검 → 준비로 되돌아오는 반복 고리이므로 순환 구조가 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "반복 과정 예시", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "순환 과정의 각 노드와 다음 노드로 넘어가는 조건을 말할 수 있다.",
+    "현재 활성 노드가 고리에서 어떤 위치인지 설명할 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "되돌아오는 고리",
+      "explanation": "순환 과정은 마지막 단계가 첫 단계로 다시 이어지며 각 화살표에는 넘어가는 조건이 있다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "점검에서 문제가 없으면 준비로 돌아가 다음 회차를 시작한다", "reason": "마지막 단계가 첫 단계로 이어진다."},
+          {"text": "실행이 끝나면 점검으로 넘어간다", "reason": "화살표 조건을 만족해 다음 노드로 간다."}
+        ],
+        "wrong": [
+          {"text": "점검을 건너뛰고 바로 준비로 돌아간다", "reason": "조건에 맞지 않는 전이이다."},
+          {"text": "준비 단계가 실행 다음에 한 번만 온다", "reason": "고리가 다시 이어지지 않는다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {"variables": [], "derived": []},
+  "steps": [
+    {"id": "st1", "title": "준비", "narration": "순환의 첫 노드인 준비 단계가 활성화됩니다.", "focus": ["c1"], "patch": [{"target": "view:activeNode", "value": "prep"}]},
+    {"id": "st2", "title": "실행", "narration": "조건을 만족하면 실행 노드로 이동합니다.", "focus": ["c1"], "patch": [{"target": "view:activeNode", "value": "act"}]},
+    {"id": "st3", "title": "점검", "narration": "실행을 마치면 점검 노드로 이동하고 다시 준비로 돌아갈 수 있습니다.", "focus": ["c1"], "patch": [{"target": "view:activeNode", "value": "check"}]}
+  ],
+  "widgets": [
+    {
+      "id": "cycle",
+      "type": "cycle-board",
+      "region": "scene",
+      "label": "준비-실행-점검 순환",
+      "bind": {"view": ["activeNode"]},
+      "props": {
+        "nodes": [
+          {"id": "prep", "label": "준비", "detail": "다음 회차에 필요한 것을 준비하는 단계다."},
+          {"id": "act", "label": "실행", "detail": "준비한 내용을 실제로 실행하는 단계다."},
+          {"id": "check", "label": "점검", "detail": "결과를 확인하고 다음 회차로 이어 가는 단계다."}
+        ],
+        "edges": [
+          {"from": "prep", "to": "act", "label": "준비 완료"},
+          {"from": "act", "to": "check", "label": "실행 끝"},
+          {"from": "check", "to": "prep", "label": "다음 회차"}
+        ]
+      }
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

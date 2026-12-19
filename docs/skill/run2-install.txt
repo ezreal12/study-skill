@@ -1,0 +1,52 @@
+run2 설치 기록 (task w44)
+실행 위치: <workspace>
+
+$ node scripts/install-study.mjs
+{
+  "target": "~/.claude/skills/study",
+  "dryRun": false,
+  "action": "update",
+  "copy": [
+    "SKILL.md",
+    "references/accuracy.md",
+    "references/outputs.md",
+    "references/records.md",
+    "references/retro.md",
+    "references/session.md",
+    "references/setup.md",
+    "references/tools.md",
+    "scripts/study.mjs"
+  ],
+  "remove": [],
+  "kept": []
+}
+exit=0
+
+$ node scripts/install-study.mjs --target <workspace>/.claude/skills/study
+{
+  "target": "<workspace>/.claude/skills/study",
+  "dryRun": false,
+  "action": "update",
+  "copy": [
+    "SKILL.md",
+    "references/accuracy.md",
+    "references/outputs.md",
+    "references/records.md",
+    "references/retro.md",
+    "references/session.md",
+    "references/setup.md",
+    "references/tools.md",
+    "scripts/study.mjs"
+  ],
+  "remove": [],
+  "kept": []
+}
+exit=0
+
+$ diff -r -x .study-install.json skills/study ~/.claude/skills/study
+(출력 없음)
+exit=0
+
+$ diff -r -x .study-install.json skills/study <workspace>/.claude/skills/study
+(출력 없음)
+exit=0

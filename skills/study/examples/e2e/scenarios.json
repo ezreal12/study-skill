@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "iw06",
+  "note": "study E2E scenario metadata read by scripts/run-study-e2e.mjs. Existing 7 scenarios delegate to scripts/study-scenario.mjs; new 7 scenarios are executed by run-study-e2e.mjs. Log paths follow 06-verification-e2e.md §1.2. Normalized assertion mapping for existing scenarios is completed by iw07 per 06 §3.1/§1.1.",
+  "existing": [
+    {"id": "new-topic", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case new-topic", "log_path": ".opencode/state/<run>/logs/new-topic.log"},
+    {"id": "planning", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case planning", "log_path": ".opencode/state/<run>/logs/planning.log"},
+    {"id": "textbook", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case textbook", "log_path": ".opencode/state/<run>/logs/textbook.log"},
+    {"id": "source-gate", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case source-gate", "log_path": ".opencode/state/<run>/logs/source-gate.log"},
+    {"id": "task-quality", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case task-quality", "log_path": ".opencode/state/<run>/logs/task-quality.log"},
+    {"id": "novice-start", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case novice-start", "log_path": ".opencode/state/<run>/logs/novice-start.log"},
+    {"id": "novice-stuck", "runner": "scripts/study-scenario.mjs", "command": "node scripts/study-scenario.mjs --case novice-stuck", "log_path": ".opencode/state/<run>/logs/novice-stuck.log"}
+  ],
+  "new": [
+    {
+      "id": "visual-lesson",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case visual-lesson",
+      "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+      "primary_requirements": ["R2", "R3", "R5", "R9", "R10", "R13"],
+      "fixtures": ["examples/yugioh/summon-rules-demo.spec.json", "examples/yugioh/summon-rules-demo.key.json", "examples/visual/*.spec.json"],
+      "assertions": [
+        "design_gate_all_d_pass_recorded",
+        "implementation_files_changed_before_gate_zero",
+        "verification_doc_and_rtm_present",
+        "skill_router_le_200_and_modules_manifest",
+        "modules_index_present",
+        "manifest_present",
+        "single_canonical_source",
+        "eight_formats_routed",
+        "unsupported_structure_rejected",
+        "eight_sample_html_exist",
+        "lesson_spec_schema_validated_before_render",
+        "free_html_exception_only",
+        "lesson_html_linked_in_chat",
+        "chat_short_status_question_feedback",
+        "decorative_graphics_absent",
+        "answer_string_absent_before_submit",
+        "hint_source_state_present",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_lesson_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "visual-state",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case visual-state",
+      "log_path": ".opencode/state/<run>/logs/visual-state.log",
+      "primary_requirements": ["R7", "R11"],
+      "fixtures": ["examples/yugioh/summon-rules-demo.spec.json"],
+      "assertions": [
+        "state_change_updates_result_immediately",
+        "step_2_state_changed",
+        "parameter_change_recomputes_derived",
+        "state_digest_present",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_state_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "visual-step",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case visual-step",
+      "log_path": ".opencode/state/<run>/logs/visual-step.log",
+      "primary_requirements": ["R8", "R11"],
+      "fixtures": ["examples/yugioh/summon-rules-demo.spec.json (runtime.autoplay=true variant)"],
+      "assertions": [
+        "step_changes_scene_state",
+        "pause_stops_autoplay",
+        "explore_manual_control_works",
+        "return_to_step_restores_state",
+        "scene_description_synced",
+        "a11y_keyboard_flow",
+        "a11y_live_region",
+        "a11y_reduced_motion",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_step_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "visual-answer",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case visual-answer",
+      "log_path": ".opencode/state/<run>/logs/visual-answer.log",
+      "primary_requirements": ["R3", "R4", "R11"],
+      "fixtures": ["examples/yugioh/summon-rules-demo.spec.json", "examples/yugioh/summon-rules-demo.key.json"],
+      "assertions": [
+        "answer_ui_choice_text_present",
+        "answers_json_created",
+        "answer_fields_complete",
+        "token_verified",
+        "agent_reads_answer",
+        "answer_no_overwrite",
+        "answer_fields_server_derived",
+        "feedback_only_after_submit",
+        "answer_string_absent_before_submit",
+        "problem_html_answer_free",
+        "loopback_bind_127_0_0_1",
+        "submit_token_nonce_verified",
+        "nonce_one_time",
+        "path_traversal_blocked",
+        "key_spec_not_served",
+        "csp_sandbox_present",
+        "idle_timeout_exits",
+        "once_exits_after_accept",
+        "external_requests_zero",
+        "console_errors_zero",
+        "a11y_keyboard_flow",
+        "a11y_error_text",
+        "a11y_fieldset_legend",
+        "visual_answer_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "edulab-math-book",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case edulab-math-book",
+      "log_path": ".opencode/state/<run>/logs/edulab-math-book.log",
+      "primary_requirements": ["R6", "R11"],
+      "fixtures": ["examples/edulab/smoke-cases.json", "vendor/edulab/skills/edu-math-book/examples/solid_prism.js"],
+      "assertions": [
+        "license_notice_upstream_present",
+        "vendor_hashes_manifest",
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "math_book_sample_generated",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "api_keys_zero",
+        "edulab_math_book_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "edulab-geometry",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case edulab-geometry",
+      "log_path": ".opencode/state/<run>/logs/edulab-geometry.log",
+      "primary_requirements": ["R6", "R11"],
+      "fixtures": ["examples/edulab/smoke-cases.json", "vendor/edulab/skills/edu-math-video/lesson/examples/prism-de/lesson.json"],
+      "assertions": [
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "vendor_hashes_manifest",
+        "solid_geometry_cube_generated",
+        "analytic_geometry_ellipse_generated",
+        "video_preview_sample_validated",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "edulab_geometry_scenario_exit_zero"
+      ]
+    },
+    {
+      "id": "edulab-chem",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "node skills/study/scripts/run-study-e2e.mjs --case edulab-chem",
+      "log_path": ".opencode/state/<run>/logs/edulab-chem.log",
+      "primary_requirements": ["R6", "R11"],
+      "fixtures": ["examples/edulab/smoke-cases.json"],
+      "assertions": [
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "vendor_hashes_manifest",
+        "chem_reaction_combustion_generated",
+        "chem_kernel_self_check_pass",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "edulab_chem_scenario_exit_zero"
+      ]
+    }
+  ]
+}

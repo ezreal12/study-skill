@@ -1,0 +1,90 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "zone-board-demo",
+  "topic": "visual-demo",
+  "title": "영역 배치 실험: 덱·필드·제외",
+  "language": "ko",
+  "structure": {
+    "type": "zone_board",
+    "rationale": "카드가 덱·필드·제외 영역 사이에 놓이는 공간 배치이므로 영역 보드가 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "영역 구분 예시", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "덱·필드·제외 영역의 구성을 말할 수 있다.",
+    "영역별 수를 바꾸면 구성과 결과 표시가 즉시 바뀌는 것을 확인할 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "영역별 구성",
+      "explanation": "각 영역에 놓인 카드 수가 상태 변수이며 영역을 옮기면 구성과 판정이 달라진다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "덱에서 필드로 카드를 옮기면 필드 구성이 1장 늘어난다", "reason": "영역 이동은 해당 변수 값을 바꾼다."},
+          {"text": "필드가 비면 필드 준비 상태가 아니라고 표시된다", "reason": "필드 수가 0이면 판정이 바뀐다."}
+        ],
+        "wrong": [
+          {"text": "제외 영역의 카드를 필드에 있는 것으로 센다", "reason": "서로 다른 영역이다."},
+          {"text": "덱 카드를 옮기지 않고 필드 수만 늘린다", "reason": "영역 이동 없이 구성이 바뀌지 않는다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {
+    "variables": [
+      {"id": "deckCount", "label": "덱", "type": "number", "initial": 2, "min": 0, "max": 6, "step": 1, "unit": "장"},
+      {"id": "fieldCount", "label": "필드", "type": "number", "initial": 1, "min": 0, "max": 5, "step": 1, "unit": "장"},
+      {"id": "banishedCount", "label": "제외", "type": "number", "initial": 0, "min": 0, "max": 6, "step": 1, "unit": "장"}
+    ],
+    "derived": [
+      {
+        "id": "fieldReady",
+        "label": "필드 준비 여부",
+        "rules": [
+          {
+            "when": {"op": "gte", "var": "fieldCount", "value": 1},
+            "outcome": {"id": "ready", "label": "필드 준비됨", "tone": "ok", "explain": "필드 영역에 카드가 있다."}
+          },
+          {
+            "when": {"op": "always"},
+            "outcome": {"id": "empty", "label": "필드 비어 있음", "tone": "warn", "explain": "필드 영역에 카드가 없다."}
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {"id": "st1", "title": "필드에 두 장", "narration": "필드 영역에 카드가 2장 놓인 상태입니다.", "focus": ["fieldCount"], "patch": [{"target": "var:fieldCount", "value": 2}]},
+    {"id": "st2", "title": "필드 비움", "narration": "필드 영역의 카드를 모두 치우면 필드가 비어 있습니다.", "focus": ["fieldCount"], "patch": [{"target": "var:fieldCount", "value": 0}]}
+  ],
+  "widgets": [
+    {
+      "id": "zones",
+      "type": "zone-board",
+      "region": "scene",
+      "label": "영역별 카드 배치",
+      "bind": {"variables": ["deckCount", "fieldCount", "banishedCount"], "derived": ["fieldReady"]},
+      "props": {
+        "zones": [
+          {"id": "deckZone", "label": "덱", "variable": "deckCount"},
+          {"id": "fieldZone", "label": "필드", "variable": "fieldCount"},
+          {"id": "banishedZone", "label": "제외", "variable": "banishedCount"}
+        ]
+      }
+    },
+    {
+      "id": "zoneControls",
+      "type": "rule-controls",
+      "region": "controls",
+      "label": "영역별 수 조절",
+      "bind": {"variables": ["deckCount", "fieldCount", "banishedCount"], "derived": ["fieldReady"]}
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

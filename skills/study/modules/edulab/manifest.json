@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "upstreamCommit": "7951cb04bb8a5ea8586ccc640c8b569dc68135e5",
+  "vendorManifest": "vendor/edulab/HASHES.json",
+  "modules": [
+    {
+      "id": "math-book",
+      "vendorPath": "vendor/edulab/skills/edu-math-book",
+      "adapter": "modules/edulab/adapters/index.mjs",
+      "inputs": ["lesson.js"],
+      "sample": "examples/solid_prism.js",
+      "excluded": ["assets/intro/**", "--intro"]
+    },
+    {
+      "id": "solid-geometry",
+      "vendorPath": "vendor/edulab/skills/edu-solid-geometry",
+      "adapter": "modules/edulab/adapters/index.mjs",
+      "inputs": ["preset", "seed?"],
+      "presets": ["pyramid", "cube", "box", "random"],
+      "sample": "cube",
+      "excluded": []
+    },
+    {
+      "id": "analytic-geometry",
+      "vendorPath": "vendor/edulab/skills/edu-analytic-geometry",
+      "adapter": "modules/edulab/adapters/index.mjs",
+      "inputs": ["preset"],
+      "presets": [
+        "ellipse_dot_range",
+        "ellipse_chord_range",
+        "ellipse_area_max",
+        "ellipse_slopeprod_const",
+        "parabola_dot_const",
+        "hyperbola_ecc_range"
+      ],
+      "sample": "ellipse_dot_range",
+      "excluded": []
+    },
+    {
+      "id": "chem-reaction",
+      "vendorPath": "vendor/edulab/skills/edu-chem-reaction",
+      "adapter": "modules/edulab/adapters/index.mjs",
+      "inputs": ["preset", "seed?"],
+      "presets": [
+        "combustion_ch4",
+        "combustion_h2",
+        "electrolysis_water",
+        "redox_na_cl2",
+        "esterification",
+        "glucose_combustion",
+        "random"
+      ],
+      "sample": "combustion_ch4",
+      "excluded": []
+    },
+    {
+      "id": "video-preview",
+      "vendorPath": "vendor/edulab/skills/edu-math-video/lesson",
+      "adapter": "modules/edulab/adapters/lesson-preview/build.mjs",
+      "inputs": ["lesson.json"],
+      "sample": "examples/prism-de/lesson.json",
+      "excluded": [
+        "scripts/**",
+        "test/**",
+        "package.json",
+        "package-lock.json",
+        "measure2.mjs",
+        "reference/lesson-schema.md",
+        "engine/player.js",
+        "audio and subtitle outputs"
+      ]
+    }
+  ],
+  "excludedFeatures": [
+    "audio-narration",
+    "speech-recognition",
+    "video-export",
+    "video-generation",
+    "api-key-audio-video"
+  ],
+  "license": {
+    "spdx": "Apache-2.0",
+    "licenseFile": "vendor/edulab/LICENSE",
+    "noticeFile": "vendor/edulab/NOTICE",
+    "upstreamGuide": "vendor/edulab/UPSTREAM.md"
+  },
+  "offlineAssets": "modules/edulab/adapters/offline-assets/OFFLINE_ASSETS.json",
+  "checks": [
+    "node skills/study/scripts/check-skill.mjs --edulab",
+    "node skills/study/scripts/check-edulab-smoke.mjs"
+  ]
+}

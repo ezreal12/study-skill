@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "iw03b",
+  "note": "Pinned offline assets inlined into generated HTML by the study edulab adapter. Every entry has real version, sha256 and license text.",
+  "dropped_urls": [
+    {
+      "url_pattern": "https://fonts.googleapis.com",
+      "reason": "Preconnect link removed; no remote connection is made."
+    },
+    {
+      "url_pattern": "https://fonts.googleapis.com/css2?",
+      "reason": "Version-unpinned webfont stylesheet omitted; generated HTML uses system/local fallback fonts from upstream CSS."
+    }
+  ],
+  "assets": [
+    {
+      "id": "katex-0.16.11-css",
+      "kind": "css-bundle",
+      "version": "0.16.11",
+      "license": "MIT",
+      "license_file": "licenses/katex-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      ],
+      "css": "lib/katex-0.16.11/katex.min.css",
+      "fonts_dir": "lib/katex-0.16.11/fonts",
+      "files": [
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_AMS-Regular.woff2",
+          "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+          "bytes": 28076
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Caligraphic-Bold.woff2",
+          "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+          "bytes": 6912
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Caligraphic-Regular.woff2",
+          "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+          "bytes": 6908
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Fraktur-Bold.woff2",
+          "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+          "bytes": 11348
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Fraktur-Regular.woff2",
+          "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+          "bytes": 11316
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Main-Bold.woff",
+          "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+          "bytes": 29912
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Main-Bold.woff2",
+          "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+          "bytes": 25324
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Main-BoldItalic.woff2",
+          "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+          "bytes": 16780
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Main-Italic.woff2",
+          "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+          "bytes": 16988
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Main-Regular.woff2",
+          "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+          "bytes": 26272
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Math-BoldItalic.woff2",
+          "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+          "bytes": 16400
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Math-Italic.woff2",
+          "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+          "bytes": 16440
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_SansSerif-Bold.woff2",
+          "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+          "bytes": 12216
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_SansSerif-Italic.woff2",
+          "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+          "bytes": 12028
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_SansSerif-Regular.woff2",
+          "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+          "bytes": 10344
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Script-Regular.woff2",
+          "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+          "bytes": 9644
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Size1-Regular.woff2",
+          "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+          "bytes": 5468
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Size2-Regular.woff2",
+          "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+          "bytes": 5208
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Size3-Regular.woff2",
+          "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+          "bytes": 3624
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Size4-Regular.woff2",
+          "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+          "bytes": 4928
+        },
+        {
+          "path": "lib/katex-0.16.11/fonts/KaTeX_Typewriter-Regular.woff2",
+          "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+          "bytes": 13568
+        },
+        {
+          "path": "lib/katex-0.16.11/katex.min.css",
+          "sha256": "717bc9ae7853b61f0f76455dddf0ecd4f527a783f42de2ac24684899c1c46258",
+          "bytes": 23335
+        }
+      ],
+      "license_sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "license_bytes": 1107
+    },
+    {
+      "id": "katex-0.16.11-js",
+      "kind": "script",
+      "version": "0.16.11",
+      "license": "MIT",
+      "license_file": "licenses/katex-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      ],
+      "entry": "lib/katex-0.16.11/katex.min.js",
+      "files": [
+        {
+          "path": "lib/katex-0.16.11/katex.min.js",
+          "sha256": "e6bfe5deebd4c7ccd272055bab63bd3ab2c73b907b6e6a22d352740a81381fd4",
+          "bytes": 275414
+        }
+      ],
+      "license_sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "license_bytes": 1107
+    },
+    {
+      "id": "katex-0.16.8-css",
+      "kind": "css-bundle",
+      "version": "0.16.8",
+      "license": "MIT",
+      "license_file": "licenses/katex-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
+      ],
+      "css": "lib/katex-0.16.8/katex.min.css",
+      "fonts_dir": "lib/katex-0.16.8/fonts",
+      "files": [
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_AMS-Regular.woff2",
+          "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+          "bytes": 28076
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Caligraphic-Bold.woff2",
+          "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+          "bytes": 6912
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Caligraphic-Regular.woff2",
+          "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+          "bytes": 6908
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Fraktur-Bold.woff2",
+          "sha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+          "bytes": 11348
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Fraktur-Regular.woff2",
+          "sha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+          "bytes": 11316
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Main-Bold.woff",
+          "sha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+          "bytes": 29912
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Main-Bold.woff2",
+          "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+          "bytes": 25324
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Main-BoldItalic.woff2",
+          "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+          "bytes": 16780
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Main-Italic.woff2",
+          "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+          "bytes": 16988
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Main-Regular.woff2",
+          "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+          "bytes": 26272
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Math-BoldItalic.woff2",
+          "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+          "bytes": 16400
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Math-Italic.woff2",
+          "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+          "bytes": 16440
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_SansSerif-Bold.woff2",
+          "sha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+          "bytes": 12216
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_SansSerif-Italic.woff2",
+          "sha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+          "bytes": 12028
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_SansSerif-Regular.woff2",
+          "sha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+          "bytes": 10344
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Script-Regular.woff2",
+          "sha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+          "bytes": 9644
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Size1-Regular.woff2",
+          "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+          "bytes": 5468
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Size2-Regular.woff2",
+          "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+          "bytes": 5208
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Size3-Regular.woff2",
+          "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+          "bytes": 3624
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Size4-Regular.woff2",
+          "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+          "bytes": 4928
+        },
+        {
+          "path": "lib/katex-0.16.8/fonts/KaTeX_Typewriter-Regular.woff2",
+          "sha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+          "bytes": 13568
+        },
+        {
+          "path": "lib/katex-0.16.8/katex.min.css",
+          "sha256": "df9ef84e97d38557de02183e238f8ddfd10988b37741492e12c3157bc856011e",
+          "bytes": 23112
+        }
+      ],
+      "license_sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "license_bytes": 1107
+    },
+    {
+      "id": "katex-0.16.8-js",
+      "kind": "script",
+      "version": "0.16.8",
+      "license": "MIT",
+      "license_file": "licenses/katex-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"
+      ],
+      "entry": "lib/katex-0.16.8/katex.min.js",
+      "files": [
+        {
+          "path": "lib/katex-0.16.8/katex.min.js",
+          "sha256": "d4f0ea25c4ccb7986b229d6427794b7063cf3209b0376cf5a64bfc4dd7918c95",
+          "bytes": 276862
+        }
+      ],
+      "license_sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "license_bytes": 1107
+    },
+    {
+      "id": "katex-0.16.8-autorender",
+      "kind": "script",
+      "version": "0.16.8",
+      "license": "MIT",
+      "license_file": "licenses/katex-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+      ],
+      "entry": "lib/katex-0.16.8/auto-render.min.js",
+      "files": [
+        {
+          "path": "lib/katex-0.16.8/auto-render.min.js",
+          "sha256": "9cb8dacfc086c2966c9ec4ba54f4a2dc43b7cbe2b33cec1a2743d886c7fb47a7",
+          "bytes": 3478
+        }
+      ],
+      "license_sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+      "license_bytes": 1107
+    },
+    {
+      "id": "tailwindcss-3.4.17-play",
+      "kind": "script",
+      "version": "3.4.17",
+      "license": "MIT",
+      "license_file": "licenses/tailwindcss-LICENSE.txt",
+      "source_url": "https://cdn.tailwindcss.com/3.4.17",
+      "matched_urls": [
+        "https://cdn.tailwindcss.com",
+        "https://cdn.tailwindcss.com/3.4.17"
+      ],
+      "entry": "lib/tailwindcss-3.4.17/tailwindcss-play.js",
+      "files": [
+        {
+          "path": "lib/tailwindcss-3.4.17/tailwindcss-play.js",
+          "sha256": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15",
+          "bytes": 407279
+        }
+      ],
+      "license_sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985",
+      "license_bytes": 1071
+    },
+    {
+      "id": "three-0.128.0-min",
+      "kind": "script",
+      "version": "0.128.0",
+      "license": "MIT",
+      "license_file": "licenses/three-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+      "matched_urls": [
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      ],
+      "entry": "lib/three-0.128.0/three.min.js",
+      "files": [
+        {
+          "path": "lib/three-0.128.0/three.min.js",
+          "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+          "bytes": 603445
+        }
+      ],
+      "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "license_bytes": 1081
+    },
+    {
+      "id": "three-0.128.0-orbit",
+      "kind": "script",
+      "version": "0.128.0",
+      "license": "MIT",
+      "license_file": "licenses/three-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"
+      ],
+      "entry": "lib/three-0.128.0/OrbitControls.js",
+      "files": [
+        {
+          "path": "lib/three-0.128.0/OrbitControls.js",
+          "sha256": "02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2",
+          "bytes": 26375
+        }
+      ],
+      "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "license_bytes": 1081
+    },
+    {
+      "id": "three-0.160.0-esm",
+      "kind": "esm",
+      "version": "0.160.0",
+      "license": "MIT",
+      "license_file": "licenses/three-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "matched_urls": [
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js"
+      ],
+      "entry": "lib/three-0.160.0/three.module.js",
+      "files": [
+        {
+          "path": "lib/three-0.160.0/three.module.js",
+          "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+          "bytes": 1272972
+        }
+      ],
+      "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "license_bytes": 1081
+    },
+    {
+      "id": "three-0.160.0-addons",
+      "kind": "esm-prefix",
+      "version": "0.160.0",
+      "license": "MIT",
+      "license_file": "licenses/three-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "prefix_url": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "specifier_prefix": "three/addons/",
+      "files": [
+        {
+          "path": "lib/three-0.160.0/addons/controls/OrbitControls.js",
+          "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064",
+          "bytes": 29868
+        },
+        {
+          "path": "lib/three-0.160.0/addons/renderers/CSS2DRenderer.js",
+          "sha256": "a4f0f79184c043f6b9d2654d8ba051e49a7d631d34e8f437c1804798a68c379f",
+          "bytes": 4407
+        }
+      ],
+      "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "license_bytes": 1081
+    },
+    {
+      "id": "three-0.170.0-esm",
+      "kind": "esm",
+      "version": "0.170.0",
+      "license": "MIT",
+      "license_file": "licenses/three-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      ],
+      "entry": "lib/three-0.170.0/three.module.js",
+      "files": [
+        {
+          "path": "lib/three-0.170.0/three.module.js",
+          "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+          "bytes": 1314681
+        }
+      ],
+      "license_sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "license_bytes": 1081
+    },
+    {
+      "id": "mathjax-3.2.2-svg",
+      "kind": "script",
+      "version": "3.2.2",
+      "license": "Apache-2.0",
+      "license_file": "licenses/mathjax-LICENSE.txt",
+      "source_url": "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js",
+      "matched_urls": [
+        "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+      ],
+      "entry": "lib/mathjax-3.2.2/tex-svg.js",
+      "files": [
+        {
+          "path": "lib/mathjax-3.2.2/tex-svg.js",
+          "sha256": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882",
+          "bytes": 2108580
+        }
+      ],
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "license_bytes": 11358
+    }
+  ]
+}

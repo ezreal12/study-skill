@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "skill": "study",
+  "router": "SKILL.md",
+  "moduleIndex": "modules/index.md",
+  "moduleRoot": "modules",
+  "updated": "2026-12-17",
+  "moduleFailurePolicy": {
+    "mode": "fail-closed",
+    "allowFallback": false,
+    "allowImplicitSubstitution": false,
+    "stopFlow": true,
+    "reportToUser": true,
+    "appliesTo": "all-modules"
+  },
+  "dependencyPolicy": {
+    "allowCycles": false,
+    "allowedRequires": {
+      "core": [],
+      "visual": ["core", "edulab"],
+      "edulab": ["core"],
+      "subject-yugioh": ["core", "visual"]
+    }
+  },
+  "subManifests": {
+    "edulab": "modules/edulab/manifest.json"
+  },
+  "modules": [
+    {
+      "id": "core",
+      "title": "기존 학습법·진행 정본",
+      "kind": "core",
+      "entry": "modules/core/MODULE.md",
+      "load": "always",
+      "onUnavailable": "stop-and-report",
+      "triggers": ["모든 학습 세션(항상)"],
+      "inputs": ["사용자 요청", "topic dir", "study.mjs status/session-start 출력"],
+      "doneWhen": "진행 중인 학습 단계의 관문과 기록이 완료되고 완료 보고를 남겼다",
+      "owns": [
+        "SKILL.md",
+        "modules/index.md",
+        "modules/manifest.json",
+        "modules/core/MODULE.md",
+        "references/core/rules.md",
+        "references/core/procedure.md",
+        "references/core/roles.md",
+        "references/core/setup.md",
+        "references/core/session.md",
+        "references/core/outputs.md",
+        "references/core/retro.md",
+        "references/core/textbook.md",
+        "references/core/tools.md",
+        "references/core/evidence.md",
+        "references/core/memory.md",
+        "scripts/study.mjs",
+        "scripts/install-study.mjs",
+        "scripts/check-skill.mjs",
+        "scripts/run-study-e2e.mjs",
+        "scripts/check-requirement-coverage.mjs",
+        "scripts/test-negative-cases.mjs"
+      ],
+      "requires": [],
+      "forbids": [
+        "references/core/ 밖의 모듈 정본 규칙 복사",
+        "토픽 상태를 skills/study/ 아래에 두기"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "visual",
+      "title": "시각 교재·문제·답안 코어",
+      "kind": "capability",
+      "entry": "modules/visual/MODULE.md",
+      "load": "lazy",
+      "onUnavailable": "stop-and-report",
+      "triggers": [
+        "학습 설명·정답·이유 설명·교재 설명을 보낼 때(기본)",
+        "문제·힌트·원문·답안 UI가 필요할 때",
+        "8개 형식 선택·상태 실험·step/pause/explore가 필요할 때"
+      ],
+      "inputs": ["lesson.spec.json", "주제·단원 정보", "학습 요청"],
+      "doneWhen": "lesson.spec이 스키마 검증을 통과하고 렌더된 HTML과 답안 저장 경로가 확인되었다",
+      "owns": [
+        "modules/visual/MODULE.md",
+        "references/visual/",
+        "assets/lesson-template.html",
+        "assets/widgets/",
+        "scripts/render-lesson.mjs",
+        "scripts/check-visual.mjs",
+        "scripts/check-lesson.mjs",
+        "scripts/test-answer-flow.mjs",
+        "scripts/study-ui.mjs",
+        "examples/visual/"
+      ],
+      "requires": ["core", "edulab"],
+      "forbids": [
+        "질문 HTML에 정답·해설·정답 판정 문자열 넣기",
+        "외부 CDN·네트워크 요청",
+        "미지원 구조를 조용히 다른 형식으로 대체"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "edulab",
+      "title": "키 없는 edulab 어댑터",
+      "kind": "integration",
+      "entry": "modules/edulab/MODULE.md",
+      "load": "lazy",
+      "onUnavailable": "stop-and-report",
+      "triggers": ["키 없는 edulab 5개 모듈 생성 요청"],
+      "inputs": ["edulab 요청 파라미터", "로컬 입력 파일"],
+      "doneWhen": "선택된 edulab 어댑터가 원본을 수정하지 않고 샘플/출력을 생성하고 검사를 통과했다",
+      "owns": [
+        "modules/edulab/MODULE.md",
+        "modules/edulab/manifest.json",
+        "modules/edulab/adapters/",
+        "vendor/edulab/",
+        "references/edulab/",
+        "scripts/check-edulab-smoke.mjs",
+        "examples/edulab/"
+      ],
+      "requires": ["core"],
+      "forbids": [
+        "vendor/edulab/** 수정",
+        "TTS·ASR·MP4·외부 API 키 참조 추가",
+        "원본 파일 패치"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "subject-yugioh",
+      "title": "유희왕/령수 과목팩",
+      "kind": "subject",
+      "entry": "modules/subjects/yugioh/MODULE.md",
+      "load": "lazy",
+      "onUnavailable": "stop-and-report",
+      "triggers": ["주제가 유희왕/령수 규칙·상태 실험일 때"],
+      "inputs": ["주제 자료", "lesson.spec 초안"],
+      "doneWhen": "과목 상태 모델과 예시가 정본 참조에 연결되고 visual 위젯으로 렌더 가능한 lesson.spec이 만들어졌다",
+      "owns": [
+        "modules/subjects/yugioh/MODULE.md",
+        "references/subjects/yugioh/",
+        "examples/yugioh/"
+      ],
+      "requires": ["core", "visual"],
+      "forbids": [
+        "visual·core·edulab 파일 수정",
+        "근거 없는 카드·룰 값 작성"
+      ],
+      "status": "active"
+    }
+  ]
+}

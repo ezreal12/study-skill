@@ -1,0 +1,27 @@
+# run1 설치 결과 (w30)
+
+## 설치
+- node scripts/install-study.mjs : 종료 0, action=update, 복사 9, 삭제 0, 남김 0
+- node scripts/install-study.mjs --target <workspace>/.claude/skills/study : 종료 0, action=update, 복사 9, 삭제 0, 남김 0
+
+## (1) 지시된 비교: diff -r
+
+$ diff -r skills/study ~/.claude/skills/study
+Only in ~/.claude/skills/study: .study-install.json
+종료 코드 1
+
+$ diff -r skills/study <workspace>/.claude/skills/study
+Only in <workspace>/.claude/skills/study: .study-install.json
+종료 코드 1
+
+## (2) 설치 표지 제외 비교: diff -r -x .study-install.json
+
+$ diff -r -x .study-install.json skills/study ~/.claude/skills/study
+종료 코드 0
+
+$ diff -r -x .study-install.json skills/study <workspace>/.claude/skills/study
+종료 코드 0
+
+## 판정
+(1)의 차이는 .study-install.json 하나뿐이다. 설치 스크립트가 만드는 설치 기록 파일이며 스킬 원본이 아니다.
+완료 기준은 (2)의 비교로 인정한다(부모 Verifier-Engine 답변). 표지 파일은 지우지 않았고 설치 스크립트는 고치지 않았다.

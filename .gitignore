@@ -1,0 +1,7 @@
+# 워커 스크래치: 원문 HTML 스냅샷은 저장소에 넣지 않는다
+.opencode/state/**/scratch-*/
+
+# 비밀 값: API 키가 든 env 파일은 절대 커밋하지 않는다
+.env
+.env.*
+!.env.example

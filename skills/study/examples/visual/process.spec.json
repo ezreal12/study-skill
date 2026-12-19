@@ -1,0 +1,49 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "process-demo",
+  "topic": "visual-demo",
+  "title": "절차 순서 이해: 문제 확인부터 검토까지",
+  "language": "ko",
+  "structure": {
+    "type": "process",
+    "rationale": "문제 확인 → 풀이 계획 → 실행 → 검토의 순서 있는 절차이므로 단계 흐름이 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "절차 예시 자료", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "문제 풀이 절차의 각 단계 순서와 단계별 목적을 설명할 수 있다.",
+    "현재 단계가 전체 절차에서 어디인지 짚을 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "순서 있는 절차",
+      "explanation": "절차는 앞 단계의 결과를 다음 단계가 사용하므로 순서가 바뀌면 결과가 달라진다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "문제를 확인한 뒤 풀이 계획을 세운다", "reason": "앞 단계의 이해를 바탕으로 계획을 세우기 때문이다."},
+          {"text": "실행한 뒤 검토로 결과를 확인한다", "reason": "실행 결과를 확인해야 오류를 잡을 수 있다."}
+        ],
+        "wrong": [
+          {"text": "검토를 먼저 하고 문제 확인을 나중에 한다", "reason": "무엇을 검토할지 정하기 전에는 검토 기준이 없다."},
+          {"text": "계획 없이 바로 실행하고 확인을 생략한다", "reason": "확인을 생략하면 오류를 발견하지 못한다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {"variables": [], "derived": []},
+  "steps": [
+    {"id": "st1", "title": "문제 확인", "narration": "먼저 문제가 무엇을 요구하는지 확인합니다.", "focus": ["c1"], "patch": [{"target": "view:activeStep", "value": "st1"}]},
+    {"id": "st2", "title": "풀이 계획", "narration": "확인한 내용을 바탕으로 풀이 순서를 정합니다.", "focus": ["c1"], "patch": [{"target": "view:activeStep", "value": "st2"}]},
+    {"id": "st3", "title": "실행과 검토", "narration": "계획대로 실행한 뒤 결과를 검토합니다.", "focus": ["c1"], "patch": [{"target": "view:activeStep", "value": "st3"}]}
+  ],
+  "widgets": [
+    {"id": "flow", "type": "step-flow", "region": "scene", "label": "절차 단계", "bind": {"view": ["activeStep"]}}
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

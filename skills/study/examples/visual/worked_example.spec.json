@@ -1,0 +1,91 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "worked-example-demo",
+  "topic": "visual-demo",
+  "title": "풀이 과정 단계별로 보기: 단가와 수량",
+  "language": "ko",
+  "structure": {
+    "type": "worked_example",
+    "rationale": "문제의 풀이 과정을 하위 단계로 나누어 공개하고 값을 바꾸며 따라가므로 worked example 형식이 맞다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "풀이 예시 자료", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "단가와 수량이 주어졌을 때 합계를 구하는 풀이 순서를 말할 수 있다.",
+    "값을 바꾸었을 때 풀이 문장의 숫자가 함께 바뀌는 것을 확인할 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "풀이 순서",
+      "explanation": "주어진 값을 확인하고 식을 세운 뒤 계산하고 마지막으로 결과를 확인한다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "단가와 수량을 확인한 뒤 곱해서 합계를 구한다", "reason": "순서대로 값을 사용했다."},
+          {"text": "계산 후 단위를 붙여 결과를 확인한다", "reason": "결과 확인 단계를 거쳤다."}
+        ],
+        "wrong": [
+          {"text": "단가와 수량을 더해서 합계라고 한다", "reason": "합계는 곱으로 구한다."},
+          {"text": "값을 확인하지 않고 숫자만 쓴다", "reason": "주어진 값 확인이 빠졌다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {
+    "variables": [
+      {"id": "unitPrice", "label": "단가", "type": "number", "initial": 100, "min": 0, "max": 1000, "step": 10, "unit": "원"},
+      {"id": "quantity", "label": "수량", "type": "number", "initial": 2, "min": 1, "max": 10, "step": 1, "unit": "개"}
+    ],
+    "derived": [
+      {
+        "id": "bulk",
+        "label": "대량 구매 여부",
+        "rules": [
+          {
+            "when": {"op": "gte", "var": "quantity", "value": 5},
+            "outcome": {"id": "bulk", "label": "대량 구매", "tone": "ok", "explain": "수량이 5개 이상이다."}
+          },
+          {
+            "when": {"op": "always"},
+            "outcome": {"id": "small", "label": "소량 구매", "tone": "neutral", "explain": "수량이 5개 미만이다."}
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {"id": "st1", "title": "값 확인", "narration": "문제에 주어진 단가와 수량을 확인합니다.", "focus": ["unitPrice", "quantity"], "patch": [{"target": "view:revealedStep", "value": 1}]},
+    {"id": "st2", "title": "식 세우기", "narration": "단가에 수량을 곱하는 식을 세웁니다.", "focus": ["c1"], "patch": [{"target": "view:revealedStep", "value": 2}]},
+    {"id": "st3", "title": "계산과 확인", "narration": "식을 계산하고 결과에 단위를 붙여 확인합니다.", "focus": ["c1"], "patch": [{"target": "view:revealedStep", "value": 3}]}
+  ],
+  "widgets": [
+    {
+      "id": "worked",
+      "type": "worked-example-stepper",
+      "region": "scene",
+      "label": "단계별 풀이",
+      "bind": {"view": ["revealedStep"], "variables": ["unitPrice", "quantity"], "derived": ["bulk"]},
+      "props": {
+        "problem": "단가 {{unitPrice}}원인 물건을 {{quantity}}개 살 때 합계를 구하세요.",
+        "substeps": [
+          {"id": "sub1", "title": "1단계: 값 확인", "detail": "단가는 {{unitPrice}}원이고 수량은 {{quantity}}개입니다."},
+          {"id": "sub2", "title": "2단계: 식 세우기", "detail": "합계 = 단가 × 수량 = {{unitPrice}} × {{quantity}}입니다."},
+          {"id": "sub3", "title": "3단계: 결과 확인", "detail": "두 값을 곱해 합계를 구하고 단위 원을 붙입니다."}
+        ]
+      }
+    },
+    {
+      "id": "params",
+      "type": "parameter-explorer",
+      "region": "panel",
+      "label": "값 조절",
+      "bind": {"variables": ["unitPrice", "quantity"], "derived": ["bulk"]}
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

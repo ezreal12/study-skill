@@ -1,0 +1,51 @@
+설치본 갱신 기록 (task w63). 실행 위치: 프로젝트 루트. 출력은 stdout 과 stderr 를 합친 것이다.
+
+$ node scripts/install-study.mjs
+{
+  "target": "~/.claude/skills/study",
+  "dryRun": false,
+  "action": "update",
+  "copy": [
+    "SKILL.md",
+    "references/accuracy.md",
+    "references/outputs.md",
+    "references/records.md",
+    "references/retro.md",
+    "references/session.md",
+    "references/setup.md",
+    "references/tools.md",
+    "scripts/study.mjs"
+  ],
+  "remove": [],
+  "kept": []
+}
+[exit 0]
+
+$ node scripts/install-study.mjs --target <workspace>/.claude/skills/study
+{
+  "target": "<workspace>/.claude/skills/study",
+  "dryRun": false,
+  "action": "update",
+  "copy": [
+    "SKILL.md",
+    "references/accuracy.md",
+    "references/outputs.md",
+    "references/records.md",
+    "references/retro.md",
+    "references/session.md",
+    "references/setup.md",
+    "references/tools.md",
+    "scripts/study.mjs"
+  ],
+  "remove": [],
+  "kept": []
+}
+[exit 0]
+
+$ diff -r -x .study-install.json skills/study ~/.claude/skills/study
+(출력 없음)
+[exit 0]
+
+$ diff -r -x .study-install.json skills/study <workspace>/.claude/skills/study
+(출력 없음)
+[exit 0]

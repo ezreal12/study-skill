@@ -1,0 +1,70 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "comparison-demo",
+  "topic": "visual-demo",
+  "title": "기준별로 비교하기: 두 방식의 장단점",
+  "language": "ko",
+  "structure": {
+    "type": "comparison",
+    "rationale": "두 대안을 같은 기준으로 나란히 비교하므로 기준×대안 행렬이 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "비교 기준 예시", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "두 대안을 같은 기준으로 비교할 수 있다.",
+    "선택한 셀의 의미를 기준과 대안의 이름으로 설명할 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "공정한 비교",
+      "explanation": "비교는 모든 대안에 같은 기준을 적용해야 하며 한 셀만 보고 전체를 판단하면 안 된다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "비용과 속도 두 기준으로 두 방식을 모두 비교한다", "reason": "같은 기준을 모든 대안에 적용했다."},
+          {"text": "기준별로 표의 셀을 채워 차이를 확인한다", "reason": "기준과 대안을 함께 대조한다."}
+        ],
+        "wrong": [
+          {"text": "방식 A는 비용만, 방식 B는 속도만 본다", "reason": "서로 다른 기준으로 비교하면 공정하지 않다."},
+          {"text": "한 셀의 내용만 보고 전체가 더 낫다고 결론낸다", "reason": "나머지 기준의 결과를 확인하지 않았다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {"variables": [], "derived": []},
+  "steps": [
+    {"id": "st1", "title": "비용 기준", "narration": "먼저 비용 기준에서 방식 A를 봅니다.", "focus": ["c1"], "patch": [{"target": "view:focusCriterion", "value": "cost"}, {"target": "view:focusOption", "value": "a"}]},
+    {"id": "st2", "title": "속도 기준", "narration": "이제 속도 기준에서 방식 B를 봅니다.", "focus": ["c1"], "patch": [{"target": "view:focusCriterion", "value": "speed"}, {"target": "view:focusOption", "value": "b"}]}
+  ],
+  "widgets": [
+    {
+      "id": "matrix",
+      "type": "comparison-matrix",
+      "region": "scene",
+      "label": "방식 A와 B 비교표",
+      "bind": {"view": ["focusOption", "focusCriterion"]},
+      "props": {
+        "criteria": [
+          {"id": "cost", "label": "비용"},
+          {"id": "speed", "label": "속도"}
+        ],
+        "options": [
+          {"id": "a", "label": "방식 A"},
+          {"id": "b", "label": "방식 B"}
+        ],
+        "cells": [
+          {"criterion": "cost", "option": "a", "text": "비용이 낮다"},
+          {"criterion": "cost", "option": "b", "text": "비용이 높다"},
+          {"criterion": "speed", "option": "a", "text": "속도가 느리다"},
+          {"criterion": "speed", "option": "b", "text": "속도가 빠르다"}
+        ]
+      }
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}

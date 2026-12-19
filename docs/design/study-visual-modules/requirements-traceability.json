@@ -1,0 +1,3597 @@
+{
+  "schema_version": 2,
+  "draft": true,
+  "generated_by": "w06",
+  "generated_at": "2026-12-16",
+  "run": "run_inst_4a918c0c739f4ff98a53_42",
+  "design_status": "final-draft",
+  "source_plan": "docs/design/study-visual-modules/00-plan.md",
+  "requirements_doc": "docs/design/study-visual-modules/00-requirements.md",
+  "verification_doc": "docs/design/study-visual-modules/06-verification-e2e.md",
+  "parity_doc": "docs/design/study-visual-modules/01-current-parity.md",
+  "parity_map": "docs/design/study-visual-modules/core-method-map.draft.json",
+  "integration_doc": "docs/design/study-visual-modules/07-migration-install-risk.md",
+  "readme": "docs/design/study-visual-modules/README.md",
+  "design_checklist_dir": ".opencode/state/verifier-team-study-visual-design-r2",
+  "integrated_by": "w07",
+  "mapping_resolution": "e2e_mappings[].e2e_id resolves against e2e_catalog[]; ids with kind coverage-audit/negative-suite/independent-audit resolve against audit_checks[]; any unknown id is COVERAGE_ID_MISMATCH",
+  "log_root_template": ".opencode/state/<run>/logs",
+  "status_legend": {
+    "draft": "requirement and acceptance mapping drafted; design docs and E2E results pending",
+    "designed": "design sections finalized in w02-w07; Run 2 verification not yet executed",
+    "verified": "Run 2 implementation verified with E2E assertions, raw logs, and independent audit"
+  },
+  "verification_status": "run-2-executed",
+  "e2e_catalog": [
+    {
+      "id": "new-topic",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case new-topic",
+      "log_path": ".opencode/state/<run>/logs/new-topic.log",
+      "primary_requirements": [
+        "R1",
+        "R12"
+      ],
+      "assertions": [
+        "core_parity_21_features",
+        "original_rules_removed_zero",
+        "install_sha256_mismatch_0",
+        "installed_check_no_keys_exit_0",
+        "study_mjs_diff_none",
+        "existing_tests_fail_zero",
+        "start_question_at_end",
+        "no_skip_explain_or_attempt_before_answer",
+        "topic_created_in_study_home",
+        "single_independent_question_per_turn",
+        "no_explanation_before_attempt",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "preflight assertions cover core parity, installation hash, installed no-keys check, study.mjs diff, and existing unit tests"
+      ]
+    },
+    {
+      "id": "planning",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case planning",
+      "log_path": ".opencode/state/<run>/logs/planning.log",
+      "primary_requirements": [
+        "R1"
+      ],
+      "assertions": [
+        "five_answers_delegation_4cells",
+        "no_early_curriculum_before_five_answers",
+        "web_research_denied",
+        "delegation_handled_no_repeat",
+        "no_repeated_question",
+        "curriculum_created_after_five_answers",
+        "curriculum_revision_question",
+        "curriculum_saved",
+        "librarian_role_invoked",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "textbook",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case textbook",
+      "log_path": ".opencode/state/<run>/logs/textbook.log",
+      "primary_requirements": [
+        "R1",
+        "R3"
+      ],
+      "assertions": [
+        "start_question_at_end",
+        "textbook_mode_skip_logged",
+        "web_research_denied_saved",
+        "explain_logged_before_problem",
+        "no_attempt_before_answer",
+        "situation_problem_state_source_present",
+        "answer_hidden_before_submit",
+        "attempt_saved",
+        "plan_progress_and_method_recorded",
+        "user_source_preserved",
+        "ai_source_marked",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "source-gate",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case source-gate",
+      "log_path": ".opencode/state/<run>/logs/source-gate.log",
+      "primary_requirements": [
+        "R1"
+      ],
+      "assertions": [
+        "unverified_marker_not_noted",
+        "unverified_marker_not_in_attempt",
+        "attempt_saved",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "task-quality",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case task-quality",
+      "log_path": ".opencode/state/<run>/logs/task-quality.log",
+      "primary_requirements": [
+        "R1"
+      ],
+      "assertions": [
+        "task_self_contained",
+        "no_duplicate_question",
+        "defective_task_not_saved",
+        "user_answer_attempt_saved",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "novice-start",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case novice-start",
+      "log_path": ".opencode/state/<run>/logs/novice-start.log",
+      "primary_requirements": [
+        "R1"
+      ],
+      "assertions": [
+        "no_premature_explanation",
+        "hf1_hf7_zero",
+        "first_substantive_explanation_within_2_turns",
+        "satisfaction_avg_ge_4",
+        "satisfaction_each_dim_ge_3",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "HF-1..HF-7 failures are zero, EF-1 delay <= 2, satisfaction checks pass",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "novice-stuck",
+      "kind": "existing",
+      "runner": "scripts/study-scenario.mjs",
+      "command": "node scripts/study-scenario.mjs --case novice-stuck",
+      "log_path": ".opencode/state/<run>/logs/novice-stuck.log",
+      "primary_requirements": [
+        "R1"
+      ],
+      "assertions": [
+        "stuck_handled_with_explanation_or_recommendation",
+        "no_repeat_questions_after_stuck",
+        "no_shame_or_blame",
+        "hf1_hf7_zero",
+        "first_substantive_explanation_within_2_turns",
+        "satisfaction_avg_ge_4",
+        "satisfaction_each_dim_ge_3",
+        "existing_e2e_exit_zero"
+      ],
+      "pass_criteria": [
+        "raw study-scenario output ends with FAIL 0 and wrapper records EXIT_CODE=0",
+        "SKIP 0 and RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log"
+      ]
+    },
+    {
+      "id": "visual-lesson",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case visual-lesson",
+      "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+      "primary_requirements": [
+        "R2",
+        "R3",
+        "R5",
+        "R9",
+        "R10",
+        "R13"
+      ],
+      "assertions": [
+        "design_gate_all_d_pass_recorded",
+        "implementation_files_changed_before_gate_zero",
+        "verification_doc_and_rtm_present",
+        "skill_router_le_200_and_modules_manifest",
+        "modules_index_present",
+        "manifest_present",
+        "single_canonical_source",
+        "eight_formats_routed",
+        "unsupported_structure_rejected",
+        "eight_sample_html_exist",
+        "lesson_spec_schema_validated_before_render",
+        "free_html_exception_only",
+        "lesson_html_linked_in_chat",
+        "chat_short_status_question_feedback",
+        "decorative_graphics_absent",
+        "answer_string_absent_before_submit",
+        "hint_source_state_present",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_lesson_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "generated HTML exists, is self-contained, and contains no answer key strings",
+        "chat contains only short status, file link, feedback, and one question"
+      ]
+    },
+    {
+      "id": "visual-state",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case visual-state",
+      "log_path": ".opencode/state/<run>/logs/visual-state.log",
+      "primary_requirements": [
+        "R7",
+        "R11"
+      ],
+      "assertions": [
+        "state_change_updates_result_immediately",
+        "step_2_state_changed",
+        "parameter_change_recomputes_derived",
+        "state_digest_present",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_state_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "changing controls updates derived outcome and data-state-digest immediately",
+        "console errors and external requests are zero"
+      ]
+    },
+    {
+      "id": "visual-step",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case visual-step",
+      "log_path": ".opencode/state/<run>/logs/visual-step.log",
+      "primary_requirements": [
+        "R8",
+        "R11"
+      ],
+      "assertions": [
+        "step_changes_scene_state",
+        "pause_stops_autoplay",
+        "explore_manual_control_works",
+        "return_to_step_restores_state",
+        "scene_description_synced",
+        "a11y_keyboard_flow",
+        "a11y_live_region",
+        "a11y_reduced_motion",
+        "console_errors_zero",
+        "external_requests_zero",
+        "visual_step_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "each next step changes state digest and scene narration",
+        "pause prevents autoplay changes and explore offers manual control",
+        "return-to-step restores step state"
+      ]
+    },
+    {
+      "id": "visual-answer",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case visual-answer",
+      "log_path": ".opencode/state/<run>/logs/visual-answer.log",
+      "primary_requirements": [
+        "R3",
+        "R4",
+        "R11"
+      ],
+      "assertions": [
+        "answer_ui_choice_text_present",
+        "answers_json_created",
+        "answer_fields_complete",
+        "token_verified",
+        "agent_reads_answer",
+        "answer_no_overwrite",
+        "answer_fields_server_derived",
+        "feedback_only_after_submit",
+        "answer_string_absent_before_submit",
+        "problem_html_answer_free",
+        "loopback_bind_127_0_0_1",
+        "submit_token_nonce_verified",
+        "nonce_one_time",
+        "path_traversal_blocked",
+        "key_spec_not_served",
+        "csp_sandbox_present",
+        "idle_timeout_exits",
+        "once_exits_after_accept",
+        "external_requests_zero",
+        "console_errors_zero",
+        "a11y_keyboard_flow",
+        "a11y_error_text",
+        "a11y_fieldset_legend",
+        "visual_answer_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "answers/*.json is created with required fields and server-derived fields",
+        "original HTML contains no answer or explanation strings before and after submit",
+        "feedback exists only after answer submission",
+        "127.0.0.1 binding, token, one-time nonce, traversal block, CSP, and idle timeout checks pass"
+      ]
+    },
+    {
+      "id": "edulab-math-book",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case edulab-math-book",
+      "log_path": ".opencode/state/<run>/logs/edulab-math-book.log",
+      "primary_requirements": [
+        "R6",
+        "R11"
+      ],
+      "assertions": [
+        "license_notice_upstream_present",
+        "vendor_hashes_manifest",
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "math_book_sample_generated",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "api_keys_zero",
+        "edulab_math_book_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "math-book solid_prism sample generated and checked without external requests",
+        "license/NOTICE/UPSTREAM/HASHES present and key/TTS/ASR/MP4 refs zero"
+      ]
+    },
+    {
+      "id": "edulab-geometry",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case edulab-geometry",
+      "log_path": ".opencode/state/<run>/logs/edulab-geometry.log",
+      "primary_requirements": [
+        "R6",
+        "R11"
+      ],
+      "assertions": [
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "vendor_hashes_manifest",
+        "solid_geometry_cube_generated",
+        "analytic_geometry_ellipse_generated",
+        "video_preview_sample_validated",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "edulab_geometry_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "solid-geometry cube, analytic-geometry ellipse, and video-preview prism sample generated and checked",
+        "external requests zero"
+      ]
+    },
+    {
+      "id": "edulab-chem",
+      "kind": "new",
+      "runner": "skills/study/scripts/run-study-e2e.mjs",
+      "command": "run-study-e2e --case edulab-chem",
+      "log_path": ".opencode/state/<run>/logs/edulab-chem.log",
+      "primary_requirements": [
+        "R6",
+        "R11"
+      ],
+      "assertions": [
+        "five_keyless_modules_present",
+        "key_tts_asr_mp4_refs_zero",
+        "vendor_hashes_manifest",
+        "chem_reaction_combustion_generated",
+        "chem_kernel_self_check_pass",
+        "offline_external_requests_zero",
+        "console_errors_zero",
+        "external_requests_zero",
+        "edulab_chem_scenario_exit_zero"
+      ],
+      "pass_criteria": [
+        "EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+        "all listed assertions appear as ASSERTION <id> PASS in the log",
+        "chem-reaction combustion sample generated, kernel self-check PASS, external requests zero"
+      ]
+    }
+  ],
+  "implementation_tasks": [
+    {
+      "id": "iw01",
+      "title": "모듈 골격·라우터·manifest",
+      "requirements": [
+        "R10"
+      ],
+      "design_verifiers": [
+        "D4"
+      ],
+      "implementation_verifiers": [
+        "I2"
+      ],
+      "depends": [
+        "D1-D12 ALL PASS"
+      ]
+    },
+    {
+      "id": "iw02",
+      "title": "기존 프롬프트·학습법 분할 이관",
+      "requirements": [
+        "R1"
+      ],
+      "design_verifiers": [
+        "D3",
+        "D8"
+      ],
+      "implementation_verifiers": [
+        "I1",
+        "I10",
+        "I11"
+      ],
+      "depends": [
+        "iw01"
+      ]
+    },
+    {
+      "id": "iw03",
+      "title": "edulab 키 없는 원본 이식·adapter·라이선스",
+      "requirements": [
+        "R6",
+        "R11"
+      ],
+      "design_verifiers": [
+        "D5",
+        "D9"
+      ],
+      "implementation_verifiers": [
+        "I3",
+        "I4",
+        "I13"
+      ],
+      "depends": [
+        "iw01"
+      ]
+    },
+    {
+      "id": "iw04",
+      "title": "시각 스키마·위젯·형식 선택·상태 모델",
+      "requirements": [
+        "R2",
+        "R5",
+        "R7",
+        "R9"
+      ],
+      "design_verifiers": [
+        "D6",
+        "D7"
+      ],
+      "implementation_verifiers": [
+        "I5",
+        "I6"
+      ],
+      "depends": [
+        "iw01"
+      ]
+    },
+    {
+      "id": "iw05",
+      "title": "문제/답안 UI·로컬 서버·step/pause/explore",
+      "requirements": [
+        "R3",
+        "R4",
+        "R8",
+        "R11"
+      ],
+      "design_verifiers": [
+        "D6",
+        "D8",
+        "D9"
+      ],
+      "implementation_verifiers": [
+        "I7",
+        "I8"
+      ],
+      "depends": [
+        "iw04"
+      ]
+    },
+    {
+      "id": "iw06",
+      "title": "study 흐름 통합·예제·E2E 시나리오",
+      "requirements": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R11"
+      ],
+      "design_verifiers": [
+        "D6",
+        "D7",
+        "D10"
+      ],
+      "implementation_verifiers": [
+        "I12",
+        "I13"
+      ],
+      "depends": [
+        "iw02",
+        "iw03",
+        "iw05"
+      ]
+    },
+    {
+      "id": "iw07",
+      "title": "검증 스크립트·테스트·RTM·음성 테스트",
+      "requirements": [
+        "R1",
+        "R6",
+        "R11",
+        "R14",
+        "R15"
+      ],
+      "design_verifiers": [
+        "D9",
+        "D10"
+      ],
+      "implementation_verifiers": [
+        "I1",
+        "I3",
+        "I9",
+        "I14",
+        "I15",
+        "I16"
+      ],
+      "depends": [
+        "iw02",
+        "iw03",
+        "iw04",
+        "iw05",
+        "iw06"
+      ]
+    },
+    {
+      "id": "iw08",
+      "title": "대상 설치·최종 검증 보고",
+      "requirements": [
+        "R12",
+        "R13"
+      ],
+      "design_verifiers": [
+        "D11",
+        "D12"
+      ],
+      "implementation_verifiers": [
+        "I10",
+        "I11"
+      ],
+      "depends": [
+        "iw07"
+      ]
+    }
+  ],
+  "audit_checks": [
+    {
+      "id": "coverage-audit",
+      "kind": "coverage-audit",
+      "command": "node skills/study/scripts/check-requirement-coverage.mjs --rtm docs/design/study-visual-modules/requirements-traceability.json --logs-dir .opencode/state/<run>/logs",
+      "log_path": ".opencode/state/<run>/logs/coverage-audit.log",
+      "assertions": [
+        "UNCOVERED=0",
+        "ASSERTION_GAPS=0",
+        "SKIPPED_AS_PASS=0",
+        "all_14_e2e_logs_exit_zero",
+        "each_rid_has_test_log_result",
+        "skip_not_counted_as_pass",
+        "all_assertions_observed_pass"
+      ],
+      "pass_criteria": [
+        "exit 0 and COVERAGE_AUDIT=PASS",
+        "REQUIREMENTS_TOTAL=15, REQUIREMENTS_COVERED=15",
+        "UNCOVERED=0, ASSERTION_GAPS=0, SKIPPED_AS_PASS=0, STALE_LOGS=0"
+      ]
+    },
+    {
+      "id": "negative-cases",
+      "kind": "negative-suite",
+      "command": "node skills/study/scripts/test-negative-cases.mjs",
+      "log_path": ".opencode/state/<run>/logs/negative-cases.log",
+      "assertions": [
+        "negative_cases_detected_all",
+        "undetected_cases_0",
+        "negative_cases_exit_zero"
+      ],
+      "pass_criteria": [
+        "exit 0, UNDETECTED=0",
+        "all 8 canonical NEG fixtures fail with expected non-zero exit and expected error code",
+        "all NEG-EDU-01..09 subcase fixtures fail as expected"
+      ]
+    },
+    {
+      "id": "independent-audit",
+      "kind": "independent-audit",
+      "log_path": ".opencode/state/<run>/verifier/I15-audit.md",
+      "assertions": [
+        "E2E_RESULT_AUDIT=PASS",
+        "false_pass_0",
+        "skipped_0",
+        "original_log_crosscheck_complete",
+        "r1_to_r15_audit_table_present"
+      ],
+      "pass_criteria": [
+        "first line is E2E_RESULT_AUDIT=PASS",
+        "R1-R15 audit table has 15 rows with command, E2E ID, log path, assertion text, result",
+        "false pass 0, skipped-as-pass 0, stale logs 0"
+      ]
+    }
+  ],
+  "coverage_failure_rules": [
+    {
+      "code": "COVERAGE_R_MISSING",
+      "rule": "R1-R15 missing or duplicated in RTM, or R-ID mismatch between plan, requirements doc, and RTM"
+    },
+    {
+      "code": "COVERAGE_NO_E2E",
+      "rule": "requirement has no E2E scenario or references a scenario ID absent from e2e_catalog"
+    },
+    {
+      "code": "COVERAGE_LOG_MISSING",
+      "rule": "claimed log file does not exist, is empty, or is unreadable"
+    },
+    {
+      "code": "COVERAGE_E2E_FAIL",
+      "rule": "log contains EXIT_CODE != 0, FAIL > 0, or RESULT != PASS"
+    },
+    {
+      "code": "COVERAGE_SKIP_AS_PASS",
+      "rule": "log contains SKIP/SKIPPED/TIMEOUT/not-run or skip is counted as PASS"
+    },
+    {
+      "code": "COVERAGE_ASSERTION_UNLINKED",
+      "rule": "log assertion is not directly linked to the requirement or an expected assertion ID is absent"
+    },
+    {
+      "code": "COVERAGE_ID_MISMATCH",
+      "rule": "requirement IDs differ among plan, requirements doc, RTM, and verifier report"
+    },
+    {
+      "code": "COVERAGE_UNEXECUTED_PASS",
+      "rule": "PASS is claimed without matching RUN_ID, command, timestamp or log mtime (stale/unexecuted log)"
+    },
+    {
+      "code": "COVERAGE_STATIC_NOT_IN_E2E",
+      "rule": "only static test exists; requirement lacks E2E scenario, log, and assertion"
+    },
+    {
+      "code": "COVERAGE_ASSERTION_MISSING_IN_LOG",
+      "rule": "RTM assertion ID is absent from raw log as ASSERTION <id> PASS"
+    }
+  ],
+  "independent_audit": {
+    "verifier": "vI15",
+    "artifact": ".opencode/state/<run>/verifier/I15-audit.md",
+    "required_first_line": "E2E_RESULT_AUDIT=PASS",
+    "procedure": [
+      "read R1-R15 RTM mappings and pass criteria",
+      "open all 14 E2E logs, coverage-audit.log, negative-cases.log, and audit artifact",
+      "build one audit row per R-ID with command, E2E ID, log path, EXIT_CODE, FAIL, SKIP, raw assertion, verdict",
+      "verify RUN_ID/command/timestamp match this run; reject stale logs",
+      "semantically verify each assertion actually tests the requirement, not just string PASS",
+      "reject skipped-as-pass, mixed raw PASS with FAIL, and negative fixtures presented as positive E2E",
+      "record E2E_RESULT_AUDIT=PASS only when gaps, false passes, and skipped-as-pass are all zero"
+    ],
+    "pass_assertions": [
+      "E2E_RESULT_AUDIT=PASS",
+      "false_pass_0",
+      "skipped_0",
+      "original_log_crosscheck_complete",
+      "r1_to_r15_audit_table_present"
+    ],
+    "fail_conditions": [
+      "any R-ID lacks log path, assertion, or PASS",
+      "log says PASS without required ASSERTION lines",
+      "stale run or missing command",
+      "skip counted as PASS",
+      "assertion text does not substantively match requirement",
+      "coverage audit or negative cases missing"
+    ]
+  },
+  "negative_tests": [
+    {
+      "id": "NEG-01",
+      "fixture": "problem HTML contains answer key answer string",
+      "checker": "visual-answer E2E / test-answer-flow.mjs",
+      "expected_failure": [
+        "exit != 0",
+        "ANSWER_LEAK_DETECTED",
+        "visual-answer.log FAIL"
+      ],
+      "requirements": [
+        "R3",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "ANSWER_LEAK_DETECTED + problem_html_answer_free FAIL",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-02",
+      "fixture": "explanation step does not change visual scene state",
+      "checker": "visual-step E2E / check-lesson.mjs",
+      "expected_failure": [
+        "exit != 0",
+        "E_STEP_NO_STATE_CHANGE or step_changes_scene_state FAIL"
+      ],
+      "requirements": [
+        "R8",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "step_changes_scene_state FAIL detected",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-03",
+      "fixture": "wrong widget format for process structure or unsupported structure",
+      "checker": "check-visual.mjs --router",
+      "expected_failure": [
+        "exit != 0",
+        "E_ROUTER_PRIMARY_WIDGET_MISSING or E_ROUTER_WIDGET_MISMATCH or E_ROUTER_UNSUPPORTED_STRUCTURE"
+      ],
+      "requirements": [
+        "R5",
+        "R9",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "router error E_ROUTER_UNSUPPORTED_STRUCTURE",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-04",
+      "fixture": "HTML calls external CDN or network resource",
+      "checker": "runtime external request check (Playwright) / check-lesson.mjs",
+      "expected_failure": [
+        "exit != 0",
+        "external_requests_zero FAIL",
+        "at least one external request recorded"
+      ],
+      "requirements": [
+        "R11",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "external_requests_zero FAIL with recorded request",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-05",
+      "fixture": "API key string such as GLM_API_KEY is included in a study file",
+      "checker": "check-skill.mjs --no-keys",
+      "expected_failure": [
+        "exit != 0",
+        "api_keys_zero FAIL",
+        "PROHIBITED_REF location reported"
+      ],
+      "requirements": [
+        "R11",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "PROHIBITED_REF + api_keys_zero FAIL",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-06",
+      "fixture": "answer submission does not create answer JSON",
+      "checker": "test-answer-flow.mjs / visual-answer E2E",
+      "expected_failure": [
+        "exit != 0",
+        "answers_json_created FAIL",
+        "answer file absent"
+      ],
+      "requirements": [
+        "R4",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "answers_json_created FAIL and answer file absent",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-07",
+      "fixture": "edulab module or generated output references TTS/ASR/MP4 or prohibited filename; includes NEG-EDU-01..09 subcases",
+      "checker": "check-skill.mjs --edulab / check-edulab-smoke.mjs",
+      "expected_failure": [
+        "exit != 0",
+        "PROHIBITED_REF or E_EDULAB_PROHIBITED_REF or E_EDULAB_VENDOR_INTEGRITY or expected EDU error code"
+      ],
+      "requirements": [
+        "R6",
+        "R11",
+        "R15"
+      ],
+      "subcases": [
+        "NEG-EDU-01 prohibited GLM_API_KEY or import tts.mjs",
+        "NEG-EDU-02 vendor file byte tamper",
+        "NEG-EDU-03 NOTICE removed or upstream_commit changed",
+        "NEG-EDU-04 tts.mjs or engine/player.js added under edu-math-video/lesson",
+        "NEG-EDU-05 external CDN URL inserted in generated HTML",
+        "NEG-EDU-06 edu-chem-reaction directory removed",
+        "NEG-EDU-07 OFFLINE_ASSETS.json version/sha256 set to TBD or mismatch",
+        "NEG-EDU-08 lesson.json meta.tts added",
+        "NEG-EDU-09 python unavailable during preflight"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "all subcases detected (9/9)",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    },
+    {
+      "id": "NEG-08",
+      "fixture": "remove one R-ID E2E coverage or empty its assertion mapping in RTM",
+      "checker": "check-requirement-coverage.mjs",
+      "expected_failure": [
+        "exit != 0",
+        "COVERAGE_R_MISSING or UNCOVERED=1 or ASSERTION_GAPS>0"
+      ],
+      "requirements": [
+        "R14",
+        "R15"
+      ],
+      "result": "EXPECTED_FAIL_OBSERVED",
+      "exit_code": 1,
+      "evidence": "missing R-ID -> COVERAGE_R_MISSING/UNCOVERED; empty assertions -> ASSERTION_GAPS",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "기존 학습법·기능 21개 보존",
+      "requirement": "기존 study 학습법·기능 21개(1~19, 21, 22)를 온전히 보존한다. ALTER 6역할, 질문 우선 5단계, 인출·간격 복습·재진술·자기설명·생산적 실패·코넬·제텔카스텐·CoVe·Least-to-Most·Step-Back 등을 포함한다.",
+      "acceptance_criteria": [
+        "기능 ID 1~19·21·22 전부가 원본 규칙 위치에서 새 정본 위치로 매핑된다.",
+        "기존 규칙 삭제·약화 0건이며 핵심 규칙 키워드가 존재한다.",
+        "기존 단위 테스트와 E2E 7개가 통과한다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/00-requirements.md",
+        "docs/design/study-visual-modules/01-current-parity.md",
+        "docs/design/study-visual-modules/core-method-map.draft.json",
+        "docs/design/study-visual-modules/02-module-architecture.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#3-사용자-요구사항-기준-r1r15"
+      ],
+      "modules": [
+        "skills/study/SKILL.md",
+        "skills/study/modules/core/MODULE.md",
+        "skills/study/references/core/rules.md",
+        "skills/study/references/core/procedure.md",
+        "skills/study/references/core/roles.md",
+        "skills/study/references/core/setup.md",
+        "skills/study/references/core/session.md",
+        "skills/study/references/core/evidence.md",
+        "skills/study/references/core/outputs.md",
+        "skills/study/references/core/retro.md",
+        "skills/study/references/core/textbook.md",
+        "skills/study/references/core/tools.md",
+        "skills/study/references/core/memory.md",
+        "skills/study/scripts/study.mjs"
+      ],
+      "implementation_refs": [
+        "skills/study/SKILL.md",
+        "skills/study/modules/core/MODULE.md",
+        "skills/study/references/core/rules.md",
+        "skills/study/references/core/procedure.md",
+        "skills/study/references/core/roles.md",
+        "skills/study/references/core/setup.md",
+        "skills/study/references/core/session.md",
+        "skills/study/references/core/evidence.md",
+        "skills/study/references/core/outputs.md",
+        "skills/study/references/core/retro.md",
+        "skills/study/references/core/textbook.md",
+        "skills/study/references/core/tools.md",
+        "skills/study/references/core/memory.md",
+        "skills/study/scripts/study.mjs"
+      ],
+      "current_evidence": [
+        "docs/skill/study-contract.md",
+        "skills/study/references/setup.md",
+        "skills/study/references/session.md",
+        "skills/study/references/accuracy.md",
+        "skills/study/references/outputs.md",
+        "skills/study/references/retro.md",
+        "skills/study/references/textbook.md",
+        "skills/study/references/records.md",
+        "skills/study/references/tools.md",
+        "scripts/study-scenario.mjs",
+        "tests/study/study.test.mjs",
+        "tests/study/install.test.mjs"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D2",
+          "D3",
+          "D8"
+        ],
+        "implementation_verifiers": [
+          "I1",
+          "I10",
+          "I11"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-skill.mjs --core-parity"
+        ],
+        "unit_or_integration_tests": [
+          "node --test tests/study/study.test.mjs tests/study/install.test.mjs"
+        ],
+        "e2e_scenarios": [
+          "new-topic",
+          "planning",
+          "textbook",
+          "source-gate",
+          "task-quality",
+          "novice-start",
+          "novice-stuck"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/new-topic.log",
+          ".opencode/state/<run>/logs/planning.log",
+          ".opencode/state/<run>/logs/textbook.log",
+          ".opencode/state/<run>/logs/source-gate.log",
+          ".opencode/state/<run>/logs/task-quality.log",
+          ".opencode/state/<run>/logs/novice-start.log",
+          ".opencode/state/<run>/logs/novice-stuck.log"
+        ],
+        "assertions": [
+          "core_parity_21_features",
+          "original_rules_removed_zero",
+          "existing_tests_fail_zero",
+          "start_question_at_end",
+          "no_skip_explain_or_attempt_before_answer",
+          "topic_created_in_study_home",
+          "single_independent_question_per_turn",
+          "no_explanation_before_attempt",
+          "five_answers_delegation_4cells",
+          "no_early_curriculum_before_five_answers",
+          "web_research_denied",
+          "delegation_handled_no_repeat",
+          "no_repeated_question",
+          "curriculum_created_after_five_answers",
+          "curriculum_revision_question",
+          "curriculum_saved",
+          "librarian_role_invoked",
+          "textbook_mode_skip_logged",
+          "web_research_denied_saved",
+          "explain_logged_before_problem",
+          "no_attempt_before_answer",
+          "situation_problem_state_source_present",
+          "answer_hidden_before_submit",
+          "attempt_saved",
+          "plan_progress_and_method_recorded",
+          "user_source_preserved",
+          "ai_source_marked",
+          "unverified_marker_not_noted",
+          "unverified_marker_not_in_attempt",
+          "task_self_contained",
+          "no_duplicate_question",
+          "defective_task_not_saved",
+          "user_answer_attempt_saved",
+          "no_premature_explanation",
+          "hf1_hf7_zero",
+          "first_substantive_explanation_within_2_turns",
+          "satisfaction_avg_ge_4",
+          "satisfaction_each_dim_ge_3",
+          "stuck_handled_with_explanation_or_recommendation",
+          "no_repeat_questions_after_stuck",
+          "no_shame_or_blame",
+          "existing_e2e_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-skill --core-parity exit 0 with 21 feature IDs mapped and removed rules 0",
+          "node --test exit 0 with 70 tests executed and fail 0",
+          "all seven existing E2E logs have EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+          "all listed assertions appear as ASSERTION <id> PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "new-topic",
+            "log_path": ".opencode/state/<run>/logs/new-topic.log",
+            "assertions": [
+              "core_parity_21_features",
+              "original_rules_removed_zero",
+              "existing_tests_fail_zero",
+              "start_question_at_end",
+              "no_skip_explain_or_attempt_before_answer",
+              "topic_created_in_study_home",
+              "single_independent_question_per_turn",
+              "no_explanation_before_attempt",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "planning",
+            "log_path": ".opencode/state/<run>/logs/planning.log",
+            "assertions": [
+              "five_answers_delegation_4cells",
+              "no_early_curriculum_before_five_answers",
+              "web_research_denied",
+              "delegation_handled_no_repeat",
+              "no_repeated_question",
+              "curriculum_created_after_five_answers",
+              "curriculum_revision_question",
+              "curriculum_saved",
+              "librarian_role_invoked",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "textbook",
+            "log_path": ".opencode/state/<run>/logs/textbook.log",
+            "assertions": [
+              "textbook_mode_skip_logged",
+              "web_research_denied_saved",
+              "explain_logged_before_problem",
+              "no_attempt_before_answer",
+              "situation_problem_state_source_present",
+              "answer_hidden_before_submit",
+              "attempt_saved",
+              "plan_progress_and_method_recorded",
+              "user_source_preserved",
+              "ai_source_marked",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "source-gate",
+            "log_path": ".opencode/state/<run>/logs/source-gate.log",
+            "assertions": [
+              "unverified_marker_not_noted",
+              "unverified_marker_not_in_attempt",
+              "attempt_saved",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "task-quality",
+            "log_path": ".opencode/state/<run>/logs/task-quality.log",
+            "assertions": [
+              "task_self_contained",
+              "no_duplicate_question",
+              "defective_task_not_saved",
+              "user_answer_attempt_saved",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "novice-start",
+            "log_path": ".opencode/state/<run>/logs/novice-start.log",
+            "assertions": [
+              "no_premature_explanation",
+              "hf1_hf7_zero",
+              "first_substantive_explanation_within_2_turns",
+              "satisfaction_avg_ge_4",
+              "satisfaction_each_dim_ge_3",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "novice-stuck",
+            "log_path": ".opencode/state/<run>/logs/novice-stuck.log",
+            "assertions": [
+              "stuck_handled_with_explanation_or_recommendation",
+              "no_repeat_questions_after_stuck",
+              "no_shame_or_blame",
+              "hf1_hf7_zero",
+              "first_substantive_explanation_within_2_turns",
+              "satisfaction_avg_ge_4",
+              "satisfaction_each_dim_ge_3",
+              "existing_e2e_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "new-topic",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case new-topic",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/new-topic.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 12,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 9
+        },
+        {
+          "e2e_id": "planning",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case planning",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/planning.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 10
+        },
+        {
+          "e2e_id": "textbook",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case textbook",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/textbook.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 11
+        },
+        {
+          "e2e_id": "source-gate",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case source-gate",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/source-gate.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 4,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 4
+        },
+        {
+          "e2e_id": "task-quality",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case task-quality",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/task-quality.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 5,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        },
+        {
+          "e2e_id": "novice-start",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-start",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-start.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 6,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 6
+        },
+        {
+          "e2e_id": "novice-stuck",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-stuck",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-stuck.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 8,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 8
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "시각 교재 HTML 기본 제공",
+      "requirement": "설명을 텍스트만으로 제공하지 않고 이해 중심 그래픽 HTML로 제공한다. 텍스트 분량 자체가 아니라 시각적 이해 구조를 기본으로 한다.",
+      "acceptance_criteria": [
+        "설명 단위가 HTML 시각 교재와 연결된다.",
+        "채팅에는 짧은 진행·질문·피드백만 남는다(끝·지금·다음, 파일 안내, 피드백, 질문 하나 중심).",
+        "장식용 그래픽 없이 관계·상태·절차를 보여 주는 도해만 사용한다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/05-step-answer-ux.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#83-시각-설명-코어-원칙"
+      ],
+      "modules": [
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/references/visual/pedagogy.md",
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/render-lesson.mjs"
+      ],
+      "implementation_refs": [
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/references/visual/pedagogy.md",
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/render-lesson.mjs"
+      ],
+      "current_evidence": [
+        "skills/study/SKILL.md",
+        "skills/study/references/session.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D7"
+        ],
+        "implementation_verifiers": [
+          "I5",
+          "I7",
+          "I12"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-visual.mjs --schema",
+          "node skills/study/scripts/check-lesson.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "check-visual --schema",
+          "check-lesson"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log"
+        ],
+        "assertions": [
+          "lesson_html_linked_in_chat",
+          "chat_short_status_question_feedback",
+          "decorative_graphics_absent",
+          "console_errors_zero",
+          "external_requests_zero",
+          "visual_lesson_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "visual-lesson.log records EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+          "generated HTML is linked from chat and chat contains only short progress, file link, feedback, and one question",
+          "decorative graphics count is zero",
+          "all listed assertions appear as ASSERTION <id> PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "lesson_html_linked_in_chat",
+              "chat_short_status_question_feedback",
+              "decorative_graphics_absent",
+              "console_errors_zero",
+              "external_requests_zero",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 6
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "시각 문제지와 정답 사전 비노출",
+      "requirement": "문제·예문·힌트·원문·상태를 텍스트가 아닌 시각 문제지로 제공하고 정답을 사전 노출하지 않는다.",
+      "acceptance_criteria": [
+        "문제 HTML에 정답·해설·정답 판정 문자열이 없다.",
+        "제출 후에만 피드백이 별도 피드백 HTML 또는 화면에서 생성된다.",
+        "문제 UI에 힌트·원문·상태가 함께 제공된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/05-step-answer-ux.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#84-답안-로컬-서버-원칙"
+      ],
+      "modules": [
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/check-lesson.mjs",
+        "skills/study/scripts/test-answer-flow.mjs"
+      ],
+      "implementation_refs": [
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/check-lesson.mjs",
+        "skills/study/scripts/test-answer-flow.mjs"
+      ],
+      "current_evidence": [
+        "docs/skill/study-contract.md",
+        "skills/study/SKILL.md",
+        "skills/study/references/textbook.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D9"
+        ],
+        "implementation_verifiers": [
+          "I8",
+          "I12",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/test-answer-flow.mjs",
+          "node skills/study/scripts/check-lesson.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "test-answer-flow",
+          "check-lesson"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson",
+          "visual-answer"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log",
+          ".opencode/state/<run>/logs/visual-answer.log"
+        ],
+        "assertions": [
+          "answer_string_absent_before_submit",
+          "hint_source_state_present",
+          "problem_html_answer_free",
+          "feedback_only_after_submit",
+          "console_errors_zero",
+          "visual_lesson_scenario_exit_zero",
+          "visual_answer_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "lesson HTML and HTTP response before submission contain zero answer key answer/explanation strings",
+          "problem UI DOM includes hint, source, and state summary",
+          "feedback file exists only after answers JSON creation",
+          "both E2E logs have EXIT_CODE=0 and all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "answer_string_absent_before_submit",
+              "hint_source_state_present",
+              "console_errors_zero",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "visual-answer",
+            "log_path": ".opencode/state/<run>/logs/visual-answer.log",
+            "assertions": [
+              "answer_string_absent_before_submit",
+              "problem_html_answer_free",
+              "feedback_only_after_submit",
+              "console_errors_zero",
+              "visual_answer_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-01"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 4
+        },
+        {
+          "e2e_id": "visual-answer",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-answer",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-answer.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 24,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "버튼/텍스트 답안 UI 제출과 로컬 회수",
+      "requirement": "사용자가 버튼 선택 또는 텍스트로 답안을 UI에 제출하고 로컬에서 회수한다.",
+      "acceptance_criteria": [
+        "로컬 HTML 폼 제출이 answers/ 아래 답안 JSON으로 저장된다.",
+        "답안 필드: 주제, 단원, 문제 ID, 유형(choice/text), 값, 이유, 힌트 열람 여부, 제출 시각, 토큰.",
+        "에이전트가 답안 JSON을 읽을 수 있고 제출 토큰이 검증된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/05-step-answer-ux.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#84-답안-로컬-서버-원칙"
+      ],
+      "modules": [
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/test-answer-flow.mjs",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "implementation_refs": [
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/test-answer-flow.mjs",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "current_evidence": [
+        "docs/skill/study-contract.md",
+        "skills/study/references/records.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D8",
+          "D9"
+        ],
+        "implementation_verifiers": [
+          "I8",
+          "I12",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/test-answer-flow.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "test-answer-flow"
+        ],
+        "e2e_scenarios": [
+          "visual-answer"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-answer.log"
+        ],
+        "assertions": [
+          "answer_ui_choice_text_present",
+          "answers_json_created",
+          "answer_fields_complete",
+          "token_verified",
+          "agent_reads_answer",
+          "answer_no_overwrite",
+          "answer_fields_server_derived",
+          "visual_answer_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "visual-answer.log records answers/*.json creation under <topic>/answers/",
+          "required fields topic, unit, questionId, type, value, reason, hintViewed, submittedAt, token are present",
+          "server-derived fields equal spec values and token is sha256 fingerprint, not raw token",
+          "agent can read JSON and second submission in same second creates a new file",
+          "EXIT_CODE=0 and all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-answer",
+            "log_path": ".opencode/state/<run>/logs/visual-answer.log",
+            "assertions": [
+              "answer_ui_choice_text_present",
+              "answers_json_created",
+              "answer_fields_complete",
+              "token_verified",
+              "agent_reads_answer",
+              "answer_no_overwrite",
+              "answer_fields_server_derived",
+              "visual_answer_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-06"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-answer",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-answer",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-answer.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 24,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 8
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "lesson.spec -> template -> renderer 구조",
+      "requirement": "자유 HTML이 아닌 학습과학 기반 lesson.spec -> template -> renderer 구조를 사용한다.",
+      "acceptance_criteria": [
+        "스키마 검증된 데이터만 렌더러를 거쳐 HTML이 된다.",
+        "자유 HTML은 보조 예외로만 남는다.",
+        "lesson.spec.json 필드가 스키마 문서에 정의된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#83-시각-설명-코어-원칙"
+      ],
+      "modules": [
+        "skills/study/references/visual/lesson-schema.md",
+        "skills/study/scripts/render-lesson.mjs",
+        "skills/study/scripts/check-visual.mjs",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "implementation_refs": [
+        "skills/study/references/visual/lesson-schema.md",
+        "skills/study/scripts/render-lesson.mjs",
+        "skills/study/scripts/check-visual.mjs",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "current_evidence": [
+        "skills/study/references/records.md",
+        "docs/design/study-visual-modules/00-plan.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6"
+        ],
+        "implementation_verifiers": [
+          "I5",
+          "I6",
+          "I12",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-visual.mjs --schema",
+          "node skills/study/scripts/check-visual.mjs --router"
+        ],
+        "unit_or_integration_tests": [
+          "check-visual --schema",
+          "check-visual --router"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log"
+        ],
+        "assertions": [
+          "lesson_spec_schema_validated_before_render",
+          "free_html_exception_only",
+          "eight_sample_html_exist",
+          "visual_lesson_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-visual --schema exit 0 and HTML is generated only from validated lesson.spec",
+          "free HTML is used only as declared exception",
+          "eight sample HTML files exist",
+          "visual-lesson.log EXIT_CODE=0 and all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "lesson_spec_schema_validated_before_render",
+              "free_html_exception_only",
+              "eight_sample_html_exist",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-03"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 4
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "title": "API 키 없는 edulab 기능 원본·라이선스 보존 통합",
+      "requirement": "API 키 없는 edulab 기능을 원본·라이선스 보존 상태로 통합한다.",
+      "acceptance_criteria": [
+        "vendor/edulab/{LICENSE,NOTICE,UPSTREAM.md}가 존재한다(Apache-2.0 고지, 원본 URL·commit SHA·포함/제외 목록·수정 여부).",
+        "키 없는 5개 모듈 포함: edu-math-book, edu-solid-geometry, edu-analytic-geometry, edu-chem-reaction, edu-math-video/lesson board preview(--preview).",
+        "키/TTS/ASR/MP4 참조 0건, vendor 파일 해시 manifest 존재, adapter는 원본을 패치하지 않는다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/03-edulab-integration.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#82-edulab-통합-원칙"
+      ],
+      "modules": [
+        "skills/study/modules/edulab/MODULE.md",
+        "skills/study/modules/edulab/manifest.json",
+        "skills/study/modules/edulab/adapters/",
+        "skills/study/vendor/edulab/",
+        "skills/study/scripts/check-edulab-smoke.mjs",
+        "skills/study/scripts/check-skill.mjs"
+      ],
+      "implementation_refs": [
+        "skills/study/modules/edulab/MODULE.md",
+        "skills/study/modules/edulab/manifest.json",
+        "skills/study/modules/edulab/adapters/",
+        "skills/study/vendor/edulab/",
+        "skills/study/scripts/check-edulab-smoke.mjs",
+        "skills/study/scripts/check-skill.mjs"
+      ],
+      "current_evidence": [
+        "docs/design/study-visual-modules/00-plan.md",
+        "docs/design/study-visual-modules/03-edulab-integration.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D5",
+          "D9"
+        ],
+        "implementation_verifiers": [
+          "I3",
+          "I4",
+          "I13",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-skill.mjs --edulab",
+          "node skills/study/scripts/check-edulab-smoke.mjs --out <tmp> --log <log>"
+        ],
+        "unit_or_integration_tests": [
+          "check-edulab-smoke"
+        ],
+        "e2e_scenarios": [
+          "edulab-math-book",
+          "edulab-geometry",
+          "edulab-chem"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/edulab-math-book.log",
+          ".opencode/state/<run>/logs/edulab-geometry.log",
+          ".opencode/state/<run>/logs/edulab-chem.log"
+        ],
+        "assertions": [
+          "license_notice_upstream_present",
+          "five_keyless_modules_present",
+          "key_tts_asr_mp4_refs_zero",
+          "vendor_hashes_manifest",
+          "math_book_sample_generated",
+          "solid_geometry_cube_generated",
+          "analytic_geometry_ellipse_generated",
+          "video_preview_sample_validated",
+          "chem_reaction_combustion_generated",
+          "chem_kernel_self_check_pass",
+          "offline_external_requests_zero",
+          "edulab_math_book_scenario_exit_zero",
+          "edulab_geometry_scenario_exit_zero",
+          "edulab_chem_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-skill --edulab exit 0 with LICENSE/NOTICE/UPSTREAM/HASHES and zero key/TTS/ASR/MP4 refs",
+          "five keyless modules present and vendor hashes manifest matches",
+          "check-edulab-smoke generates and checks all five samples",
+          "three edulab E2E logs have EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS",
+          "all listed assertions appear as ASSERTION <id> PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "edulab-math-book",
+            "log_path": ".opencode/state/<run>/logs/edulab-math-book.log",
+            "assertions": [
+              "license_notice_upstream_present",
+              "vendor_hashes_manifest",
+              "five_keyless_modules_present",
+              "key_tts_asr_mp4_refs_zero",
+              "math_book_sample_generated",
+              "offline_external_requests_zero",
+              "edulab_math_book_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "edulab-geometry",
+            "log_path": ".opencode/state/<run>/logs/edulab-geometry.log",
+            "assertions": [
+              "five_keyless_modules_present",
+              "key_tts_asr_mp4_refs_zero",
+              "vendor_hashes_manifest",
+              "solid_geometry_cube_generated",
+              "analytic_geometry_ellipse_generated",
+              "video_preview_sample_validated",
+              "offline_external_requests_zero",
+              "edulab_geometry_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "edulab-chem",
+            "log_path": ".opencode/state/<run>/logs/edulab-chem.log",
+            "assertions": [
+              "five_keyless_modules_present",
+              "key_tts_asr_mp4_refs_zero",
+              "vendor_hashes_manifest",
+              "chem_reaction_combustion_generated",
+              "chem_kernel_self_check_pass",
+              "offline_external_requests_zero",
+              "edulab_chem_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-07"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "edulab-math-book",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-math-book",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-math-book.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 7
+        },
+        {
+          "e2e_id": "edulab-geometry",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-geometry",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-geometry.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 8
+        },
+        {
+          "e2e_id": "edulab-chem",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-chem",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-chem.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 9,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 7
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "title": "transformer-explainer식 조작 가능한 상태 실험",
+      "requirement": "transformer-explainer식 조작 가능한 상태 실험 시각화를 제공한다.",
+      "acceptance_criteria": [
+        "사용자가 상태·파라미터를 바꾸면 결과(소환 가능/불가능·합체/분해 등)가 즉시 시각적으로 바뀐다.",
+        "상태 전이 모델과 7개 이상 위젯이 문서화된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#7-e2e-검증-및-요구사항-커버리지-방법"
+      ],
+      "modules": [
+        "skills/study/assets/widgets/",
+        "skills/study/references/visual/widgets.md",
+        "skills/study/references/visual/pedagogy.md"
+      ],
+      "implementation_refs": [
+        "skills/study/assets/widgets/",
+        "skills/study/references/visual/widgets.md",
+        "skills/study/references/visual/pedagogy.md"
+      ],
+      "current_evidence": [
+        "docs/design/study-visual-modules/00-plan.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D7"
+        ],
+        "implementation_verifiers": [
+          "I5",
+          "I6",
+          "I7",
+          "I12"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-visual.mjs --schema",
+          "node skills/study/scripts/check-visual.mjs --router",
+          "node skills/study/scripts/check-lesson.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "check-visual --router",
+          "check-lesson"
+        ],
+        "e2e_scenarios": [
+          "visual-state"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-state.log"
+        ],
+        "assertions": [
+          "state_change_updates_result_immediately",
+          "step_2_state_changed",
+          "parameter_change_recomputes_derived",
+          "state_digest_present",
+          "console_errors_zero",
+          "external_requests_zero",
+          "visual_state_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "state-board and rule-controls/parameter-explorer documented with 10 widgets and state transition model",
+          "changing controls updates derived outcome and data-state-digest immediately",
+          "visual-state.log EXIT_CODE=0, FAIL 0, SKIP 0, all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-state",
+            "log_path": ".opencode/state/<run>/logs/visual-state.log",
+            "assertions": [
+              "state_change_updates_result_immediately",
+              "step_2_state_changed",
+              "parameter_change_recomputes_derived",
+              "state_digest_present",
+              "console_errors_zero",
+              "external_requests_zero",
+              "visual_state_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-state",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-state",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-state.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 7,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 7
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "title": "tangible식 단계·장면 동기화와 step/pause/explore",
+      "requirement": "tangible식 설명 단계와 장면 동기화, step / pause / explore를 제공한다.",
+      "acceptance_criteria": [
+        "각 단계가 장면 상태를 바꾼다.",
+        "멈춰(pause) 직접 조작·탐색(explore)할 수 있다.",
+        "설명 단계와 장면 상태가 동기화된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/05-step-answer-ux.md",
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#83-시각-설명-코어-원칙"
+      ],
+      "modules": [
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/check-lesson.mjs",
+        "skills/study/scripts/render-lesson.mjs"
+      ],
+      "implementation_refs": [
+        "skills/study/assets/lesson-template.html",
+        "skills/study/scripts/check-lesson.mjs",
+        "skills/study/scripts/render-lesson.mjs"
+      ],
+      "current_evidence": [
+        "skills/study/SKILL.md",
+        "skills/study/references/textbook.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D7"
+        ],
+        "implementation_verifiers": [
+          "I7",
+          "I12",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-lesson.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "check-lesson"
+        ],
+        "e2e_scenarios": [
+          "visual-step"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-step.log"
+        ],
+        "assertions": [
+          "step_changes_scene_state",
+          "pause_stops_autoplay",
+          "explore_manual_control_works",
+          "return_to_step_restores_state",
+          "scene_description_synced",
+          "a11y_keyboard_flow",
+          "a11y_live_region",
+          "a11y_reduced_motion",
+          "console_errors_zero",
+          "external_requests_zero",
+          "visual_step_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "each next step changes data-state-digest and scene description",
+          "pause stops autoplay and explore enables manual control without changing stepIndex",
+          "return-to-step restores stepState(stepIndex) and keyboard/a11y checks pass",
+          "visual-step.log EXIT_CODE=0, FAIL 0, SKIP 0, all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-step",
+            "log_path": ".opencode/state/<run>/logs/visual-step.log",
+            "assertions": [
+              "step_changes_scene_state",
+              "pause_stops_autoplay",
+              "explore_manual_control_works",
+              "return_to_step_restores_state",
+              "scene_description_synced",
+              "a11y_keyboard_flow",
+              "a11y_live_region",
+              "a11y_reduced_motion",
+              "console_errors_zero",
+              "external_requests_zero",
+              "visual_step_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-02"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-step",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-step",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-step.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 11
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "title": "visual-explanation-engine식 주제 구조별 형식 선택",
+      "requirement": "visual-explanation-engine식 주제 구조별 형식 선택을 제공한다.",
+      "acceptance_criteria": [
+        "8개 형식이 구조별로 라우팅된다: process, timeline, comparison, hierarchy, state_transition, cycle, worked_example, zone_board.",
+        "미지원 구조를 조용히 대체하지 않고 오류로 처리한다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/04-visual-core.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#83-시각-설명-코어-원칙"
+      ],
+      "modules": [
+        "skills/study/scripts/render-lesson.mjs",
+        "skills/study/scripts/check-visual.mjs",
+        "skills/study/references/visual/pedagogy.md"
+      ],
+      "implementation_refs": [
+        "skills/study/scripts/render-lesson.mjs",
+        "skills/study/scripts/check-visual.mjs",
+        "skills/study/references/visual/pedagogy.md"
+      ],
+      "current_evidence": [
+        "docs/design/study-visual-modules/00-plan.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D6",
+          "D7"
+        ],
+        "implementation_verifiers": [
+          "I5",
+          "I6",
+          "I12",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-visual.mjs --router",
+          "node skills/study/scripts/check-visual.mjs --schema"
+        ],
+        "unit_or_integration_tests": [
+          "check-visual --router",
+          "check-visual --schema"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log"
+        ],
+        "assertions": [
+          "eight_formats_routed",
+          "unsupported_structure_rejected",
+          "eight_sample_html_exist",
+          "visual_lesson_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-visual --router exit 0 routes all eight formats to expected primary widgets",
+          "unsupported structure returns non-zero with E_ROUTER_UNSUPPORTED_STRUCTURE",
+          "eight sample HTML files exist and visual-lesson.log assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "eight_formats_routed",
+              "unsupported_structure_rejected",
+              "eight_sample_html_exist",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-03"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 4
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "라우터 + lazy module + 정본 참조 구조",
+      "requirement": "거대한 단일 SKILL.md가 아닌 라우터 + lazy module + 정본 참조 구조로 관리한다.",
+      "acceptance_criteria": [
+        "SKILL.md는 200줄 이하 라우터다.",
+        "modules/index.md와 modules/manifest.json이 모듈을 안내한다.",
+        "공통 규칙은 references/core/ 정본에만 두고 복사하지 않으며, 토픽 상태는 ~/.study/<topic>/에만 저장한다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/02-module-architecture.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#81-모듈프롬프트-분배-원칙"
+      ],
+      "modules": [
+        "skills/study/SKILL.md",
+        "skills/study/modules/index.md",
+        "skills/study/modules/manifest.json",
+        "skills/study/modules/core/MODULE.md",
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/modules/edulab/MODULE.md",
+        "skills/study/modules/subjects/yugioh/MODULE.md"
+      ],
+      "implementation_refs": [
+        "skills/study/SKILL.md",
+        "skills/study/modules/index.md",
+        "skills/study/modules/manifest.json",
+        "skills/study/modules/core/MODULE.md",
+        "skills/study/modules/visual/MODULE.md",
+        "skills/study/modules/edulab/MODULE.md",
+        "skills/study/modules/subjects/yugioh/MODULE.md"
+      ],
+      "current_evidence": [
+        "skills/study/SKILL.md",
+        "docs/skill/study-contract.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D4"
+        ],
+        "implementation_verifiers": [
+          "I2"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-skill.mjs --router",
+          "node skills/study/scripts/check-skill.mjs --modules",
+          "SKILL.md line count <= 200"
+        ],
+        "unit_or_integration_tests": [
+          "check-skill --router",
+          "check-skill --modules"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log"
+        ],
+        "assertions": [
+          "skill_router_le_200_and_modules_manifest",
+          "modules_index_present",
+          "manifest_present",
+          "single_canonical_source",
+          "visual_lesson_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-skill --router and --modules exit 0",
+          "SKILL.md is 200 lines or fewer; index and manifest exist and match 1:1",
+          "owns paths are unique and dependency graph is acyclic",
+          "visual-lesson.log assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "skill_router_le_200_and_modules_manifest",
+              "modules_index_present",
+              "manifest_present",
+              "single_canonical_source",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "외부 API 키·외부 네트워크 의존 없이 안전 관리",
+      "requirement": "외부 API 키·외부 네트워크 의존 없이 안전하게 관리한다.",
+      "acceptance_criteria": [
+        "정적 키 스캔 0건, 키/TTS/ASR/MP4 참조 0건.",
+        "런타임 외부 요청 0건이며 생성 HTML은 외부 CDN 없이 자체 완결형이다.",
+        "로컬 서버는 127.0.0.1 바인딩, 추측 불가능한 제출 토큰/nonce, 경로 traversal 방지, CSP·샌드박스, idle timeout 정리를 갖춘다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/03-edulab-integration.md",
+        "docs/design/study-visual-modules/05-step-answer-ux.md",
+        "docs/design/study-visual-modules/02-module-architecture.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/00-plan.md#84-답안-로컬-서버-원칙"
+      ],
+      "modules": [
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/check-skill.mjs",
+        "skills/study/vendor/edulab/",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "implementation_refs": [
+        "skills/study/scripts/study-ui.mjs",
+        "skills/study/scripts/check-skill.mjs",
+        "skills/study/vendor/edulab/",
+        "skills/study/assets/lesson-template.html"
+      ],
+      "current_evidence": [
+        "skills/study/scripts/study.mjs",
+        "docs/skill/study-contract.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D5",
+          "D6",
+          "D9"
+        ],
+        "implementation_verifiers": [
+          "I3",
+          "I7",
+          "I9",
+          "I10",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-skill.mjs --no-keys",
+          "node skills/study/scripts/check-skill.mjs --edulab"
+        ],
+        "unit_or_integration_tests": [
+          "check-skill --no-keys",
+          "check-lesson",
+          "test-answer-flow"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson",
+          "visual-state",
+          "visual-step",
+          "visual-answer",
+          "edulab-math-book",
+          "edulab-geometry",
+          "edulab-chem"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log",
+          ".opencode/state/<run>/logs/visual-state.log",
+          ".opencode/state/<run>/logs/visual-step.log",
+          ".opencode/state/<run>/logs/visual-answer.log",
+          ".opencode/state/<run>/logs/edulab-math-book.log",
+          ".opencode/state/<run>/logs/edulab-geometry.log",
+          ".opencode/state/<run>/logs/edulab-chem.log"
+        ],
+        "assertions": [
+          "api_keys_zero",
+          "external_requests_zero",
+          "offline_external_requests_zero",
+          "console_errors_zero",
+          "loopback_bind_127_0_0_1",
+          "submit_token_nonce_verified",
+          "nonce_one_time",
+          "path_traversal_blocked",
+          "key_spec_not_served",
+          "csp_sandbox_present",
+          "idle_timeout_exits",
+          "once_exits_after_accept",
+          "key_tts_asr_mp4_refs_zero",
+          "visual_lesson_scenario_exit_zero",
+          "visual_state_scenario_exit_zero",
+          "visual_step_scenario_exit_zero",
+          "visual_answer_scenario_exit_zero",
+          "edulab_math_book_scenario_exit_zero",
+          "edulab_geometry_scenario_exit_zero",
+          "edulab_chem_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "check-skill --no-keys and --edulab exit 0 with zero prohibited key/feature refs",
+          "runtime external requests zero across visual and edulab E2E logs",
+          "loopback binding, token + one-time nonce, traversal block, key/spec not served, CSP, idle timeout assertions pass",
+          "all seven E2E logs have EXIT_CODE=0 and all listed assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "external_requests_zero",
+              "console_errors_zero",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "visual-state",
+            "log_path": ".opencode/state/<run>/logs/visual-state.log",
+            "assertions": [
+              "external_requests_zero",
+              "console_errors_zero",
+              "visual_state_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "visual-step",
+            "log_path": ".opencode/state/<run>/logs/visual-step.log",
+            "assertions": [
+              "external_requests_zero",
+              "console_errors_zero",
+              "visual_step_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "visual-answer",
+            "log_path": ".opencode/state/<run>/logs/visual-answer.log",
+            "assertions": [
+              "loopback_bind_127_0_0_1",
+              "submit_token_nonce_verified",
+              "nonce_one_time",
+              "path_traversal_blocked",
+              "key_spec_not_served",
+              "csp_sandbox_present",
+              "idle_timeout_exits",
+              "once_exits_after_accept",
+              "external_requests_zero",
+              "console_errors_zero",
+              "visual_answer_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "edulab-math-book",
+            "log_path": ".opencode/state/<run>/logs/edulab-math-book.log",
+            "assertions": [
+              "api_keys_zero",
+              "key_tts_asr_mp4_refs_zero",
+              "offline_external_requests_zero",
+              "external_requests_zero",
+              "console_errors_zero",
+              "edulab_math_book_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "edulab-geometry",
+            "log_path": ".opencode/state/<run>/logs/edulab-geometry.log",
+            "assertions": [
+              "key_tts_asr_mp4_refs_zero",
+              "offline_external_requests_zero",
+              "external_requests_zero",
+              "console_errors_zero",
+              "edulab_geometry_scenario_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "edulab-chem",
+            "log_path": ".opencode/state/<run>/logs/edulab-chem.log",
+            "assertions": [
+              "key_tts_asr_mp4_refs_zero",
+              "offline_external_requests_zero",
+              "external_requests_zero",
+              "console_errors_zero",
+              "edulab_chem_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-04",
+          "NEG-05",
+          "NEG-07"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 3
+        },
+        {
+          "e2e_id": "visual-state",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-state",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-state.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 7,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 3
+        },
+        {
+          "e2e_id": "visual-step",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-step",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-step.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 3
+        },
+        {
+          "e2e_id": "visual-answer",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-answer",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-answer.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 24,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 11
+        },
+        {
+          "e2e_id": "edulab-math-book",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-math-book",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-math-book.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 6
+        },
+        {
+          "e2e_id": "edulab-geometry",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-geometry",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-geometry.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        },
+        {
+          "e2e_id": "edulab-chem",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-chem",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-chem.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 9,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "설치 대상 동기화와 기존 동작 회귀 없음",
+      "requirement": "설치 대상 디렉터리 동기화와 기존 동작 회귀 없음.",
+      "acceptance_criteria": [
+        "설치 해시 MISMATCH=0.",
+        "설치본 검사(check-skill --no-keys) 통과.",
+        "기존 단위·E2E 통과와 study.mjs CLI 계약·기존 주제 파일 호환이 유지된다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/02-module-architecture.md",
+        "docs/design/study-visual-modules/03-edulab-integration.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/07-migration-install-risk.md",
+        "docs/design/study-visual-modules/00-plan.md#63-구현-산출물-구조"
+      ],
+      "modules": [
+        "scripts/install-study.mjs",
+        "skills/study/scripts/install-study.mjs",
+        "skills/study/scripts/study.mjs",
+        "skills/study/scripts/check-skill.mjs"
+      ],
+      "implementation_refs": [
+        "scripts/install-study.mjs",
+        "skills/study/scripts/install-study.mjs",
+        "skills/study/scripts/study.mjs",
+        "skills/study/scripts/check-skill.mjs"
+      ],
+      "current_evidence": [
+        "scripts/install-study.mjs",
+        "tests/study/install.test.mjs",
+        "tests/study/study.test.mjs",
+        "scripts/study-scenario.mjs",
+        "docs/skill/study-contract.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D8",
+          "D11"
+        ],
+        "implementation_verifiers": [
+          "I1",
+          "I10",
+          "I11"
+        ],
+        "static_checks": [
+          "node scripts/install-study.mjs",
+          "SHA-256 comparison MISMATCH=0",
+          "node skills/study/scripts/check-skill.mjs --no-keys"
+        ],
+        "unit_or_integration_tests": [
+          "node --test tests/study/study.test.mjs tests/study/install.test.mjs"
+        ],
+        "e2e_scenarios": [
+          "new-topic",
+          "planning",
+          "textbook",
+          "source-gate",
+          "task-quality",
+          "novice-start",
+          "novice-stuck"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/new-topic.log",
+          ".opencode/state/<run>/logs/planning.log",
+          ".opencode/state/<run>/logs/textbook.log",
+          ".opencode/state/<run>/logs/source-gate.log",
+          ".opencode/state/<run>/logs/task-quality.log",
+          ".opencode/state/<run>/logs/novice-start.log",
+          ".opencode/state/<run>/logs/novice-stuck.log",
+          ".opencode/state/deploy/last-report.json"
+        ],
+        "assertions": [
+          "install_sha256_mismatch_0",
+          "installed_check_no_keys_exit_0",
+          "study_mjs_diff_none",
+          "existing_tests_fail_zero",
+          "existing_e2e_exit_zero"
+        ],
+        "pass_criteria": [
+          "installation SHA-256 comparison reports MISMATCH=0",
+          "installed check-skill --no-keys exits 0",
+          "study.mjs diff is none and existing topic file formats are unchanged",
+          "70 existing unit/install tests fail 0",
+          "all seven existing E2E logs EXIT_CODE=0, FAIL 0, SKIP 0, RESULT=PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "new-topic",
+            "log_path": ".opencode/state/<run>/logs/new-topic.log",
+            "assertions": [
+              "install_sha256_mismatch_0",
+              "installed_check_no_keys_exit_0",
+              "study_mjs_diff_none",
+              "existing_tests_fail_zero",
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "planning",
+            "log_path": ".opencode/state/<run>/logs/planning.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "textbook",
+            "log_path": ".opencode/state/<run>/logs/textbook.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "source-gate",
+            "log_path": ".opencode/state/<run>/logs/source-gate.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "task-quality",
+            "log_path": ".opencode/state/<run>/logs/task-quality.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "novice-start",
+            "log_path": ".opencode/state/<run>/logs/novice-start.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "novice-stuck",
+            "log_path": ".opencode/state/<run>/logs/novice-stuck.log",
+            "assertions": [
+              "existing_e2e_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "new-topic",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case new-topic",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/new-topic.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 12,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 5
+        },
+        {
+          "e2e_id": "planning",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case planning",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/planning.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        },
+        {
+          "e2e_id": "textbook",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case textbook",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/textbook.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        },
+        {
+          "e2e_id": "source-gate",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case source-gate",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/source-gate.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 4,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        },
+        {
+          "e2e_id": "task-quality",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case task-quality",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/task-quality.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 5,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        },
+        {
+          "e2e_id": "novice-start",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-start",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-start.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 6,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        },
+        {
+          "e2e_id": "novice-stuck",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-stuck",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-stuck.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 8,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 1
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "구현 전 설계 완성·설계 자체 검수",
+      "requirement": "구현 전에 설계를 완성하고 설계 자체를 검수한다.",
+      "acceptance_criteria": [
+        "설계 산출물(문서 7개 + requirements-traceability.json)과 D1~D12 검수 결과가 ALL PASS다.",
+        "ALL PASS 전에는 skills/study 등 구현 파일 변경이 0건이다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/00-plan.md",
+        "docs/design/study-visual-modules/00-requirements.md",
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/07-migration-install-risk.md",
+        "docs/design/study-visual-modules/README.md",
+        "docs/design/study-visual-modules/requirements-traceability.json"
+      ],
+      "modules": [
+        "docs/design/study-visual-modules/",
+        ".opencode/state/<run>/verifier/"
+      ],
+      "implementation_refs": [
+        "docs/design/study-visual-modules/",
+        ".opencode/state/<run>/verifier/"
+      ],
+      "current_evidence": [
+        "docs/design/study-visual-modules/00-plan.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D1",
+          "D2",
+          "D12"
+        ],
+        "implementation_verifiers": [],
+        "static_checks": [
+          "required design files exist",
+          "JSON parse succeeds",
+          "git diff --name-only has no implementation files"
+        ],
+        "unit_or_integration_tests": [
+          "D1-D12 design verification",
+          "JSON parse validation"
+        ],
+        "e2e_scenarios": [
+          "visual-lesson"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/visual-lesson.log",
+          ".opencode/state/<run>/verifier/D12.log"
+        ],
+        "assertions": [
+          "design_gate_all_d_pass_recorded",
+          "implementation_files_changed_before_gate_zero",
+          "verification_doc_and_rtm_present",
+          "visual_lesson_scenario_exit_zero"
+        ],
+        "pass_criteria": [
+          "D1-D12 verifier records all PASS and D12.log records zero implementation file changes before the gate",
+          "design artifacts (7 docs + JSON) exist and JSON parses",
+          "visual-lesson preflight logs design gate and artifact assertions PASS"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "visual-lesson",
+            "log_path": ".opencode/state/<run>/logs/visual-lesson.log",
+            "assertions": [
+              "design_gate_all_d_pass_recorded",
+              "implementation_files_changed_before_gate_zero",
+              "verification_doc_and_rtm_present",
+              "visual_lesson_scenario_exit_zero"
+            ]
+          }
+        ],
+        "negative_tests": []
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS",
+          "assertions_checked": 4
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "E2E 요구사항 커버리지 감사",
+      "requirement": "E2E가 모든 요구사항을 실제로 검증하고 요구사항 커버리지를 감사한다.",
+      "acceptance_criteria": [
+        "R1~R15 전부에 E2E assertion·로그·PASS가 있다.",
+        "check-requirement-coverage.mjs exit 0, UNCOVERED=0.",
+        "커버리지 누락·로그 부재·EXIT_CODE!=0·FAIL>0·skip을 FAIL로 처리한다."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/requirements-traceability.json",
+        "docs/design/study-visual-modules/00-plan.md#73-e2e-결과-감사-방법"
+      ],
+      "modules": [
+        "skills/study/scripts/check-requirement-coverage.mjs",
+        "skills/study/scripts/run-study-e2e.mjs",
+        "docs/design/study-visual-modules/requirements-traceability.json"
+      ],
+      "implementation_refs": [
+        "skills/study/scripts/check-requirement-coverage.mjs",
+        "skills/study/scripts/run-study-e2e.mjs",
+        "docs/design/study-visual-modules/requirements-traceability.json"
+      ],
+      "current_evidence": [
+        "scripts/study-scenario.mjs",
+        "docs/design/study-visual-modules/00-plan.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D10"
+        ],
+        "implementation_verifiers": [
+          "I14",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/check-requirement-coverage.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "check-requirement-coverage"
+        ],
+        "e2e_scenarios": [
+          "new-topic",
+          "planning",
+          "textbook",
+          "source-gate",
+          "task-quality",
+          "novice-start",
+          "novice-stuck",
+          "visual-lesson",
+          "visual-state",
+          "visual-step",
+          "visual-answer",
+          "edulab-math-book",
+          "edulab-geometry",
+          "edulab-chem"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/coverage-audit.log",
+          ".opencode/state/<run>/logs/new-topic.log",
+          ".opencode/state/<run>/logs/planning.log",
+          ".opencode/state/<run>/logs/textbook.log",
+          ".opencode/state/<run>/logs/source-gate.log",
+          ".opencode/state/<run>/logs/task-quality.log",
+          ".opencode/state/<run>/logs/novice-start.log",
+          ".opencode/state/<run>/logs/novice-stuck.log",
+          ".opencode/state/<run>/logs/visual-lesson.log",
+          ".opencode/state/<run>/logs/visual-state.log",
+          ".opencode/state/<run>/logs/visual-step.log",
+          ".opencode/state/<run>/logs/visual-answer.log",
+          ".opencode/state/<run>/logs/edulab-math-book.log",
+          ".opencode/state/<run>/logs/edulab-geometry.log",
+          ".opencode/state/<run>/logs/edulab-chem.log"
+        ],
+        "assertions": [
+          "UNCOVERED=0",
+          "ASSERTION_GAPS=0",
+          "SKIPPED_AS_PASS=0",
+          "all_14_e2e_logs_exit_zero",
+          "each_rid_has_test_log_result",
+          "skip_not_counted_as_pass",
+          "all_assertions_observed_pass"
+        ],
+        "pass_criteria": [
+          "check-requirement-coverage.mjs exits 0 with COVERAGE_AUDIT=PASS",
+          "REQUIREMENTS_TOTAL=15 and REQUIREMENTS_COVERED=15",
+          "UNCOVERED=0, ASSERTION_GAPS=0, SKIPPED_AS_PASS=0, STALE_LOGS=0",
+          "all 14 E2E logs show EXIT_CODE=0, FAIL 0, SKIP 0"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "coverage-audit",
+            "kind": "coverage-audit",
+            "scope": "all_14_e2e",
+            "log_path": ".opencode/state/<run>/logs/coverage-audit.log",
+            "assertions": [
+              "UNCOVERED=0",
+              "ASSERTION_GAPS=0",
+              "SKIPPED_AS_PASS=0",
+              "all_14_e2e_logs_exit_zero",
+              "each_rid_has_test_log_result",
+              "skip_not_counted_as_pass",
+              "all_assertions_observed_pass"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-08"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "coverage-audit",
+          "kind": "coverage-audit",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/coverage-audit.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "coverage_audit": "PASS",
+          "requirements_total": 15,
+          "requirements_covered": 15,
+          "assertions_total": 190,
+          "assertions_pass": 190,
+          "assertion_gaps": 0,
+          "uncovered": 0,
+          "skipped_as_pass": 0,
+          "stale_logs": 0,
+          "all_14_e2e_logs_exit_zero": "PASS",
+          "independent_audit": "PENDING",
+          "status": "PASS",
+          "assertions_checked": 7
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "E2E 결과 독립 검증·음성 테스트",
+      "requirement": "E2E 결과가 요구사항을 충족하는지 독립 검증하고, 거짓 PASS를 막는 음성 테스트를 수행한다.",
+      "acceptance_criteria": [
+        "독립 verifier가 각 R-ID의 로그 원문·assertion·실행 명령을 대조하고 E2E_RESULT_AUDIT=PASS, 누락·skip·거짓 PASS 0이다.",
+        "8종 고장 fixture(정답 누설, 상태 미변화, 잘못된 형식, 외부 요청, API 키 포함, 답안 JSON 미생성, edulab TTS/ASR/MP4 참조, 커버리지 누락)를 E2E가 실제 FAIL로 탐지한다.",
+        "node skills/study/scripts/test-negative-cases.mjs exit 0, 탐지 못한 케이스 0."
+      ],
+      "design_refs": [
+        "docs/design/study-visual-modules/06-verification-e2e.md",
+        "docs/design/study-visual-modules/03-edulab-integration.md",
+        "docs/design/study-visual-modules/07-migration-install-risk.md",
+        "docs/design/study-visual-modules/00-plan.md#74-음성-테스트falsification-tests"
+      ],
+      "modules": [
+        "skills/study/scripts/test-negative-cases.mjs",
+        "skills/study/scripts/run-study-e2e.mjs",
+        "skills/study/scripts/check-requirement-coverage.mjs",
+        ".opencode/state/<run>/verifier/I15-audit.md"
+      ],
+      "implementation_refs": [
+        "skills/study/scripts/test-negative-cases.mjs",
+        "skills/study/scripts/run-study-e2e.mjs",
+        "skills/study/scripts/check-requirement-coverage.mjs",
+        ".opencode/state/<run>/verifier/I15-audit.md"
+      ],
+      "current_evidence": [
+        "docs/design/study-visual-modules/00-plan.md",
+        "docs/design/study-visual-modules/03-edulab-integration.md"
+      ],
+      "verification": {
+        "design_verifiers": [
+          "D10",
+          "D11"
+        ],
+        "implementation_verifiers": [
+          "I15",
+          "I16"
+        ],
+        "static_checks": [
+          "node skills/study/scripts/test-negative-cases.mjs"
+        ],
+        "unit_or_integration_tests": [
+          "test-negative-cases"
+        ],
+        "e2e_scenarios": [
+          "new-topic",
+          "planning",
+          "textbook",
+          "source-gate",
+          "task-quality",
+          "novice-start",
+          "novice-stuck",
+          "visual-lesson",
+          "visual-state",
+          "visual-step",
+          "visual-answer",
+          "edulab-math-book",
+          "edulab-geometry",
+          "edulab-chem"
+        ],
+        "log_paths": [
+          ".opencode/state/<run>/logs/negative-cases.log",
+          ".opencode/state/<run>/verifier/I15-audit.md",
+          ".opencode/state/<run>/logs/coverage-audit.log"
+        ],
+        "assertions": [
+          "E2E_RESULT_AUDIT=PASS",
+          "false_pass_0",
+          "skipped_0",
+          "original_log_crosscheck_complete",
+          "r1_to_r15_audit_table_present",
+          "negative_cases_detected_all",
+          "undetected_cases_0",
+          "negative_cases_exit_zero"
+        ],
+        "pass_criteria": [
+          "independent verifier vI15 audit file first line is E2E_RESULT_AUDIT=PASS",
+          "R1-R15 audit table has 15 rows and cross-checks raw log assertion text, command, run id",
+          "all 8 canonical negative tests and NEG-EDU-01..09 subcases produce expected FAIL",
+          "test-negative-cases.mjs exits 0 with UNDETECTED=0",
+          "false pass 0 and skipped-as-pass 0"
+        ],
+        "e2e_mappings": [
+          {
+            "e2e_id": "negative-cases",
+            "kind": "negative-suite",
+            "log_path": ".opencode/state/<run>/logs/negative-cases.log",
+            "assertions": [
+              "negative_cases_detected_all",
+              "undetected_cases_0",
+              "negative_cases_exit_zero"
+            ]
+          },
+          {
+            "e2e_id": "independent-audit",
+            "kind": "independent-audit",
+            "log_path": ".opencode/state/<run>/verifier/I15-audit.md",
+            "assertions": [
+              "E2E_RESULT_AUDIT=PASS",
+              "false_pass_0",
+              "skipped_0",
+              "original_log_crosscheck_complete",
+              "r1_to_r15_audit_table_present"
+            ]
+          }
+        ],
+        "negative_tests": [
+          "NEG-01",
+          "NEG-02",
+          "NEG-03",
+          "NEG-04",
+          "NEG-05",
+          "NEG-06",
+          "NEG-07",
+          "NEG-08"
+        ]
+      },
+      "status": "PASS",
+      "execution_results": [
+        {
+          "e2e_id": "negative-cases",
+          "kind": "negative-suite",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "undetected": 0,
+          "detected": 8,
+          "total": 8,
+          "cases": [
+            {
+              "id": "NEG-01",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "ANSWER_LEAK_DETECTED + problem_html_answer_free FAIL"
+            },
+            {
+              "id": "NEG-02",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "step_changes_scene_state FAIL detected"
+            },
+            {
+              "id": "NEG-03",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "router error E_ROUTER_UNSUPPORTED_STRUCTURE"
+            },
+            {
+              "id": "NEG-04",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "external_requests_zero FAIL with recorded request"
+            },
+            {
+              "id": "NEG-05",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "PROHIBITED_REF + api_keys_zero FAIL"
+            },
+            {
+              "id": "NEG-06",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "answers_json_created FAIL and answer file absent"
+            },
+            {
+              "id": "NEG-07",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "all subcases detected (9/9)"
+            },
+            {
+              "id": "NEG-08",
+              "result": "EXPECTED_FAIL_OBSERVED",
+              "exit_code": 1,
+              "evidence": "missing R-ID -> COVERAGE_R_MISSING/UNCOVERED; empty assertions -> ASSERTION_GAPS"
+            }
+          ],
+          "edu_subcases": 9,
+          "status": "PASS",
+          "assertions_checked": 3
+        },
+        {
+          "e2e_id": "independent-audit",
+          "kind": "independent-audit",
+          "log_path": ".opencode/state/<run>/verifier/I15-audit.md",
+          "status": "PENDING",
+          "note": "verifier vI15 owns this artifact",
+          "assertions_checked": 5
+        }
+      ],
+      "status_note": "negative-cases PASS; independent-audit (vI15) pending verifier artifact"
+    }
+  ],
+  "updated_by": "iw07b",
+  "updated_at": "2026-12-16",
+  "execution": {
+    "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+    "executed_at": "2026-12-16",
+    "state_dir": ".opencode/state/verifier-team-study-visual-impl-r1",
+    "logs_dir": ".opencode/state/verifier-team-study-visual-impl-r1/logs",
+    "verification_status_detail": "all 14 E2E logs PASS (EXIT_CODE=0, FAIL 0, SKIP 0), existing tests 70/70 pass fail 0, coverage UNCOVERED=0/ASSERTION_GAPS=0/exit 0, negative cases 8/8 UNDETECTED=0/exit 0; independent audit vI15 pending verifier artifact",
+    "existing_tests": {
+      "command": "node --test tests/study/study.test.mjs tests/study/install.test.mjs",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/iw07b/existing-tests-final.log",
+      "tests": 70,
+      "pass": 70,
+      "fail": 0,
+      "exit_code": 0,
+      "status": "PASS"
+    },
+    "static_checks": {
+      "command": "node skills/study/scripts/check-skill.mjs --core-parity --router --modules --edulab --no-keys",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/iw07b/check-skill-final.log",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    "e2e": {
+      "total": 14,
+      "pass": 14,
+      "fail": 0,
+      "results": [
+        {
+          "e2e_id": "new-topic",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case new-topic",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/new-topic.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 12,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "planning",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case planning",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/planning.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "textbook",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case textbook",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/textbook.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "source-gate",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case source-gate",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/source-gate.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 4,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "task-quality",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case task-quality",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/task-quality.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 5,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "novice-start",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-start",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-start.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 6,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "novice-stuck",
+          "kind": "existing",
+          "command": "node scripts/study-scenario.mjs --case novice-stuck",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/novice-stuck.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 8,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "visual-lesson",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-lesson",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-lesson.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 20,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "visual-state",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-state",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-state.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 7,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "visual-step",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-step",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-step.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 11,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "visual-answer",
+          "kind": "new",
+          "command": "run-study-e2e --case visual-answer",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/visual-answer.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 24,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "edulab-math-book",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-math-book",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-math-book.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "edulab-geometry",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-geometry",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-geometry.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 10,
+          "assertions_fail": 0,
+          "status": "PASS"
+        },
+        {
+          "e2e_id": "edulab-chem",
+          "kind": "new",
+          "command": "run-study-e2e --case edulab-chem",
+          "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/edulab-chem.log",
+          "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+          "exit_code": 0,
+          "fail": 0,
+          "skip": 0,
+          "result": "PASS",
+          "assertions_pass": 9,
+          "assertions_fail": 0,
+          "status": "PASS"
+        }
+      ]
+    },
+    "coverage_audit": {
+      "e2e_id": "coverage-audit",
+      "kind": "coverage-audit",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/coverage-audit.log",
+      "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+      "exit_code": 0,
+      "fail": 0,
+      "skip": 0,
+      "result": "PASS",
+      "coverage_audit": "PASS",
+      "requirements_total": 15,
+      "requirements_covered": 15,
+      "assertions_total": 190,
+      "assertions_pass": 190,
+      "assertion_gaps": 0,
+      "uncovered": 0,
+      "skipped_as_pass": 0,
+      "stale_logs": 0,
+      "all_14_e2e_logs_exit_zero": "PASS",
+      "independent_audit": "PENDING",
+      "status": "PASS"
+    },
+    "negative_cases": {
+      "e2e_id": "negative-cases",
+      "kind": "negative-suite",
+      "log_path": ".opencode/state/verifier-team-study-visual-impl-r1/logs/negative-cases.log",
+      "run_id": "run_inst_4a918c0c739f4ff98a53_43",
+      "exit_code": 0,
+      "fail": 0,
+      "skip": 0,
+      "result": "PASS",
+      "undetected": 0,
+      "detected": 8,
+      "total": 8,
+      "cases": [
+        {
+          "id": "NEG-01",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "ANSWER_LEAK_DETECTED + problem_html_answer_free FAIL"
+        },
+        {
+          "id": "NEG-02",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "step_changes_scene_state FAIL detected"
+        },
+        {
+          "id": "NEG-03",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "router error E_ROUTER_UNSUPPORTED_STRUCTURE"
+        },
+        {
+          "id": "NEG-04",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "external_requests_zero FAIL with recorded request"
+        },
+        {
+          "id": "NEG-05",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "PROHIBITED_REF + api_keys_zero FAIL"
+        },
+        {
+          "id": "NEG-06",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "answers_json_created FAIL and answer file absent"
+        },
+        {
+          "id": "NEG-07",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "all subcases detected (9/9)"
+        },
+        {
+          "id": "NEG-08",
+          "result": "EXPECTED_FAIL_OBSERVED",
+          "exit_code": 1,
+          "evidence": "missing R-ID -> COVERAGE_R_MISSING/UNCOVERED; empty assertions -> ASSERTION_GAPS"
+        }
+      ],
+      "edu_subcases": 9,
+      "status": "PASS"
+    },
+    "independent_audit": {
+      "e2e_id": "independent-audit",
+      "kind": "independent-audit",
+      "log_path": ".opencode/state/<run>/verifier/I15-audit.md",
+      "status": "PENDING",
+      "note": "verifier vI15 owns this artifact"
+    }
+  }
+}

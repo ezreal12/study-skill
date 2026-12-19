@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "upstreamRepo": "https://github.com/wy51ai/edulab",
+  "upstreamCommit": "7951cb04bb8a5ea8586ccc640c8b569dc68135e5",
+  "upstreamPackageVersion": "0.1.8",
+  "license": "Apache-2.0",
+  "algorithm": "sha256",
+  "generatedBy": "iw03",
+  "counts": {
+    "files": 50,
+    "totalBytes": 631871
+  },
+  "files": [
+    {
+      "path": "skills/study/vendor/edulab/LICENSE",
+      "upstreamPath": "LICENSE",
+      "sha256": "0e49c6891397546bc5bbf76d7728f42da264ea2edf3d51277cd5ed44b9012a77",
+      "bytes": 11544
+    },
+    {
+      "path": "skills/study/vendor/edulab/NOTICE",
+      "upstreamPath": "NOTICE",
+      "sha256": "c3b0e52c32ce99310d01d2cab0202b167cb625d1fe7be4e396ec93db9281ed76",
+      "bytes": 134
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/SKILL.md",
+      "upstreamPath": "skills/edu-analytic-geometry/SKILL.md",
+      "sha256": "6bec5507c8e36ea7abfcd0a82c5de8443d548199ef2e98c6fc9fee303b83b61f",
+      "bytes": 11105
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/lib/analytic_kernel.py",
+      "upstreamPath": "skills/edu-analytic-geometry/lib/analytic_kernel.py",
+      "sha256": "d93c2dae1f75f7cdc7163fd0542472b3ccedf85068a401d0f177e7976c3b076a",
+      "bytes": 9000
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/lib/conics.py",
+      "upstreamPath": "skills/edu-analytic-geometry/lib/conics.py",
+      "sha256": "0fa40f6274373831fb63ea7f47ab67b1136b2ab937cd644b0e4d03223f9d6db1",
+      "bytes": 6287
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/references/conventions.md",
+      "upstreamPath": "skills/edu-analytic-geometry/references/conventions.md",
+      "sha256": "dfc41d820ffe815313ebd0a9a411e00708d4269c2befa091f65fd33f22254161",
+      "bytes": 5885
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/references/problem-schema.md",
+      "upstreamPath": "skills/edu-analytic-geometry/references/problem-schema.md",
+      "sha256": "8e6c60e1f27fc585c12ddc719ecaa0f4f4ca6b2eb321aeba6f4db206dc1ab512",
+      "bytes": 8783
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/scripts/generate.py",
+      "upstreamPath": "skills/edu-analytic-geometry/scripts/generate.py",
+      "sha256": "fd9cb43073b422c9cfa0a18a982b9e0017cfc6107ddf8169ed59266f3877842a",
+      "bytes": 25671
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-analytic-geometry/template/board.html",
+      "upstreamPath": "skills/edu-analytic-geometry/template/board.html",
+      "sha256": "2fc83dd198da9a859a70289c3c8582f2845ce5af6afb0479b98e00a12f8de057",
+      "bytes": 50059
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/SKILL.md",
+      "upstreamPath": "skills/edu-chem-reaction/SKILL.md",
+      "sha256": "c52924bdab20444f6f773a165812eb1c1ee6a0ae5d75310a54916d850edde963",
+      "bytes": 8869
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/lib/molecules.py",
+      "upstreamPath": "skills/edu-chem-reaction/lib/molecules.py",
+      "sha256": "495792f7ccff5635ad4e4b70274ed146da70a7242ec49268afb7253b6fe0e324",
+      "bytes": 12361
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/lib/reaction_kernel.py",
+      "upstreamPath": "skills/edu-chem-reaction/lib/reaction_kernel.py",
+      "sha256": "fed7e83a270dda149306d890a24624e2cb5918e2612fd2a503606064a916aa05",
+      "bytes": 19783
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/references/conventions.md",
+      "upstreamPath": "skills/edu-chem-reaction/references/conventions.md",
+      "sha256": "867eb6c1470633c8f1a130a14cdad7a2690832952723dd4b4b9706af4a03766b",
+      "bytes": 4611
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/references/problem-schema.md",
+      "upstreamPath": "skills/edu-chem-reaction/references/problem-schema.md",
+      "sha256": "050996694487c276f9945222e0427cf851e4a89cd53c67eb9970db2cf5243f10",
+      "bytes": 5841
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/scripts/generate.py",
+      "upstreamPath": "skills/edu-chem-reaction/scripts/generate.py",
+      "sha256": "dd4401050571354f849eec74cd872a61dd863181f6e609202c2da20e13392701",
+      "bytes": 23117
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-chem-reaction/template/reaction.html",
+      "upstreamPath": "skills/edu-chem-reaction/template/reaction.html",
+      "sha256": "96bebbcf67330fc1b67afccf4e67c88b318e536411f67c31e672bb141fab4d1f",
+      "bytes": 45175
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/SKILL.md",
+      "upstreamPath": "skills/edu-math-book/SKILL.md",
+      "sha256": "119cd31af39dae537c96898394abd4ad28690c5cd58356f341bae75e4434a3a1",
+      "bytes": 8499
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/examples/none_sequence.js",
+      "upstreamPath": "skills/edu-math-book/examples/none_sequence.js",
+      "sha256": "edfcc090fa10913e9beeb2cc9c776d6bca7ae6c11e7228110d05ba5bc2ce37ea",
+      "bytes": 3070
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/examples/plane_function.js",
+      "upstreamPath": "skills/edu-math-book/examples/plane_function.js",
+      "sha256": "f6703016df38d98d5456539ad7479cb02efc33b650315a6116263d3eb0c14d99",
+      "bytes": 5336
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/examples/solid_prism.js",
+      "upstreamPath": "skills/edu-math-book/examples/solid_prism.js",
+      "sha256": "014c6ed3ce20b322c6688924614424b1cf6ee4054dbfdcca315b602fe7f88255",
+      "bytes": 8553
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/examples/solid_pyramid.js",
+      "upstreamPath": "skills/edu-math-book/examples/solid_pyramid.js",
+      "sha256": "be9d32abcadbfcbfedcad444abb6248d3036788800d2af9b1cf0317c0000257d",
+      "bytes": 10779
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/references/lesson-schema.md",
+      "upstreamPath": "skills/edu-math-book/references/lesson-schema.md",
+      "sha256": "fce71e4de84f73e2a3e54df3fda7c3e4b5794b2ab5a32c8226f48c403b70b04b",
+      "bytes": 7335
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/references/pedagogy.md",
+      "upstreamPath": "skills/edu-math-book/references/pedagogy.md",
+      "sha256": "8328a270de90a03d37637582e8bda74db068feb5ccc87aea6473ecafe460ce97",
+      "bytes": 2757
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/references/renderers.md",
+      "upstreamPath": "skills/edu-math-book/references/renderers.md",
+      "sha256": "0b5974aac71b9c092cdcb2c07a87e728f8750d258a27f3bbb90eca170b9e2079",
+      "bytes": 4439
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/scripts/check.mjs",
+      "upstreamPath": "skills/edu-math-book/scripts/check.mjs",
+      "sha256": "33820542e6042c8d45c97199af821410c0ff0543bd8ce1c6dc84f4e6f7dd3808",
+      "bytes": 5895
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/scripts/generate.py",
+      "upstreamPath": "skills/edu-math-book/scripts/generate.py",
+      "sha256": "38656caeddc0aaa40c40eb8b04038a27ea0572cd7c2ead7dcf3d7c2dd98410fb",
+      "bytes": 3924
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/book.css",
+      "upstreamPath": "skills/edu-math-book/template/book.css",
+      "sha256": "59925c6a003a76f8642c5818cc2b6fdfcd46e0c34475169985085b7ffda1eb74",
+      "bytes": 31237
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/book.html",
+      "upstreamPath": "skills/edu-math-book/template/book.html",
+      "sha256": "d6e0ae600c31341201d361503ededcbd5e344ad1f342fd7e7e398d7333bdc57f",
+      "bytes": 4857
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/core.js",
+      "upstreamPath": "skills/edu-math-book/template/core.js",
+      "sha256": "4172c80fe329183e800cc59ed6d6338e61cd8e54808e43ccd927c04e7c4d117d",
+      "bytes": 3618
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/intro_gl.js",
+      "upstreamPath": "skills/edu-math-book/template/intro_gl.js",
+      "sha256": "03e5e85679190524af79f5e65a20aadeed002bf6d515464b0ed4173cfef1751c",
+      "bytes": 17284
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/props.js",
+      "upstreamPath": "skills/edu-math-book/template/props.js",
+      "sha256": "63eb895391d69b13aaad722164e34718c07c9a4311ef39b8c75ec7bd5c1e31e5",
+      "bytes": 18945
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/renderers.js",
+      "upstreamPath": "skills/edu-math-book/template/renderers.js",
+      "sha256": "9cfc21c7915c8c6b24110a5a4bfef45792e1f8c3beb4fef89cf4d71ab2eca0e6",
+      "bytes": 39111
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-book/template/scene.js",
+      "upstreamPath": "skills/edu-math-book/template/scene.js",
+      "sha256": "a6a5a67fdefda5ad4642752f78ac6ac2a779501bfb62fd188fa58077af6b0d4f",
+      "bytes": 38339
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/engine/core.js",
+      "upstreamPath": "skills/edu-math-video/lesson/engine/core.js",
+      "sha256": "326596785ad40aa744167f6d8b44463de51cbdbd8da6280c013eaee248c8231c",
+      "bytes": 3214
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/engine/figure.js",
+      "upstreamPath": "skills/edu-math-video/lesson/engine/figure.js",
+      "sha256": "ab135dddbae64be6eb6e00117bfa38ac3edf34b791f05834d842ece288bcb43f",
+      "bytes": 21563
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/engine/page.html",
+      "upstreamPath": "skills/edu-math-video/lesson/engine/page.html",
+      "sha256": "eef81208da19121d5694de138373a64af399e88627187d1e2bbcec5ad3afce82",
+      "bytes": 2529
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/engine/themes.css",
+      "upstreamPath": "skills/edu-math-video/lesson/engine/themes.css",
+      "sha256": "cce6a5e6e9833a93ce1b4b1bec5c615a95b7dd36e78d27dedd556e549a93bfc8",
+      "bytes": 18048
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/engine/themes.js",
+      "upstreamPath": "skills/edu-math-video/lesson/engine/themes.js",
+      "sha256": "04d598bbd54a039721ba61b5a9c640b44d98f1dbd555f62d289bdd742d5be5ce",
+      "bytes": 6305
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/examples/parabola/lesson.json",
+      "upstreamPath": "skills/edu-math-video/lesson/examples/parabola/lesson.json",
+      "sha256": "efd7b6c6dc8af395aece082ed196334d0bd5f075773ea202baf3eee44e416fc5",
+      "bytes": 1771
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/examples/prism-de/lesson.json",
+      "upstreamPath": "skills/edu-math-video/lesson/examples/prism-de/lesson.json",
+      "sha256": "4ca0db4ea9e6dde30423d0f12b23f7cbee8d57529c9e5afca2d481f7661a0ae7",
+      "bytes": 8581
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/examples/triangle/lesson.json",
+      "upstreamPath": "skills/edu-math-video/lesson/examples/triangle/lesson.json",
+      "sha256": "e62848b13c18e868f0a9a646d72f90eaca7a0a2d439085b58f9fac8d1e3778f4",
+      "bytes": 1617
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/reference/figures.md",
+      "upstreamPath": "skills/edu-math-video/lesson/reference/figures.md",
+      "sha256": "27902438a63b14b2b756d19a4e78afb40052784136af1bd8684a699babe7891d",
+      "bytes": 3556
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-math-video/lesson/reference/teaching-guide.md",
+      "upstreamPath": "skills/edu-math-video/lesson/reference/teaching-guide.md",
+      "sha256": "2cc6bfb9cd0be315c5f2893cd47bd9176613c4dddee9f084599dd1db52e74cb3",
+      "bytes": 3291
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/SKILL.md",
+      "upstreamPath": "skills/edu-solid-geometry/SKILL.md",
+      "sha256": "357c6fa392f20cbaf35031a55deaae3888161aa9ad51bf6d99bada89a40612c5",
+      "bytes": 7617
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/lib/bodies.py",
+      "upstreamPath": "skills/edu-solid-geometry/lib/bodies.py",
+      "sha256": "b4735427b609690e301f50b52d6ba81111f88b9111ca952454289a2751dba94d",
+      "bytes": 2132
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/lib/geometry_kernel.py",
+      "upstreamPath": "skills/edu-solid-geometry/lib/geometry_kernel.py",
+      "sha256": "719c8d94f7d55a2961c9fee8fdaad4e73fe138e9ed2f93d652bb0a155f0dc488",
+      "bytes": 11318
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/references/conventions.md",
+      "upstreamPath": "skills/edu-solid-geometry/references/conventions.md",
+      "sha256": "ee681379ea232d938cf90c015b5e7113b8e9e7959ae4289482cdc06d84a86203",
+      "bytes": 2941
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/references/problem-schema.md",
+      "upstreamPath": "skills/edu-solid-geometry/references/problem-schema.md",
+      "sha256": "6ee078e81661576b965d86a0b0ce9010c62709c9f45fe1098353d1248645c68a",
+      "bytes": 6557
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/scripts/generate.py",
+      "upstreamPath": "skills/edu-solid-geometry/scripts/generate.py",
+      "sha256": "a6a5ac3c04fcb51e10b6b74b63ad7c8e688909d4423649bbaa2775f20f3331fd",
+      "bytes": 16154
+    },
+    {
+      "path": "skills/study/vendor/edulab/skills/edu-solid-geometry/template/lesson.html",
+      "upstreamPath": "skills/edu-solid-geometry/template/lesson.html",
+      "sha256": "33517874d06c4899b26f89cebb4f1652ca9ddd5061d19d3d65e2d9dae2da7f3a",
+      "bytes": 52474
+    }
+  ]
+}

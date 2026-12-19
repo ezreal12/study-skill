@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111827;
+    --muted: #374151;
+    --border: #6b7280;
+    --panel: #f3f4f6;
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --focus: #b45309;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --blocked-bg: #fee2e2;
+    --blocked-ink: #991b1b;
+    --warn-bg: #fef3c7;
+    --warn-ink: #92400e;
+    --neutral-bg: #e5e7eb;
+    --neutral-ink: #1f2937;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -3rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    z-index: 10;
+  }
+  .skip-link:focus { top: 0.5rem; }
+  main { max-width: 68rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+  header.lesson-header { border-bottom: 2px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem; }
+  h1 { font-size: 1.75rem; line-height: 1.3; margin: 0.25rem 0 0.5rem; }
+  h2 { font-size: 1.3rem; margin: 1.25rem 0 0.5rem; }
+  h3 { font-size: 1.1rem; margin: 0.75rem 0 0.35rem; }
+  h4 { font-size: 1rem; margin: 0.6rem 0 0.25rem; }
+  .lesson-kicker { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .muted { color: var(--muted); }
+  section[data-region] {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: var(--bg);
+  }
+  .step-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+  button, input, select, textarea { font: inherit; }
+  button {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 2px solid var(--accent);
+    border-radius: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  button[aria-pressed="true"], button[aria-current="true"], button[aria-current="step"] {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input[type="range"] { min-width: 10rem; }
+  input[type="text"], textarea, select {
+    border: 2px solid var(--border);
+    border-radius: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+  }
+  fieldset { border: 1px solid var(--border); border-radius: 0.4rem; margin: 0.5rem 0; padding: 0.5rem 0.75rem; }
+  legend { font-weight: 600; padding: 0 0.25rem; }
+  .control-row { margin: 0.5rem 0; padding: 0.25rem 0; }
+  .control-row label { display: block; font-weight: 600; }
+  .control-value { margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
+  .step-focus { margin: 0.5rem 0; color: var(--muted); }
+  [data-focus="true"] {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    background: #fffbeb;
+  }
+  .concept-card { border-top: 1px solid var(--border); padding: 0.5rem 0; }
+  .examples { margin: 0.25rem 0 0.5rem 1.25rem; padding: 0; }
+  .examples li { margin: 0.25rem 0; }
+  .ex-reason { color: var(--muted); }
+  .concept-sources ul, .sources-list { margin: 0.25rem 0 0.5rem 1.25rem; padding: 0; }
+  .ref-mark { color: var(--muted); }
+  .step-narration { font-size: 1.05rem; }
+  #mode-banner {
+    margin: 0.5rem 0;
+    padding: 0.4rem 0.6rem;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+    color: var(--text);
+  }
+  .widget-slot { margin: 0.5rem 0; }
+  .widget-root { border: 1px solid var(--border); border-radius: 0.4rem; padding: 0.5rem 0.75rem; }
+  .viz-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0; padding: 0; }
+  .viz-node {
+    background: var(--panel);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+  }
+  .viz-node[aria-current="true"], .viz-node[aria-current="step"] {
+    border-color: var(--focus);
+    background: #fffbeb;
+  }
+  .viz-node-label { font-weight: 600; }
+  .viz-detail { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: var(--panel); border-radius: 0.35rem; }
+  .outcome {
+    border: 2px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.65rem;
+    margin: 0.4rem 0;
+    font-weight: 600;
+  }
+  .tone-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+  .tone-blocked { background: var(--blocked-bg); color: var(--blocked-ink); border-color: var(--blocked-ink); }
+  .tone-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
+  .tone-neutral { background: var(--neutral-bg); color: var(--neutral-ink); border-color: var(--neutral-ink); }
+  .outcome-explain { display: block; font-weight: 400; color: inherit; }
+  .zone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+  .zone {
+    border: 2px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.5rem;
+    background: var(--panel);
+  }
+  .zone-count { font-weight: 700; }
+  .viz-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0; }
+  .viz-table caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+  .viz-table th, .viz-table td { border: 1px solid var(--border); padding: 0.4rem; vertical-align: top; }
+  .viz-table th[aria-current="true"], .viz-table td[aria-current="true"] { outline: 3px solid var(--focus); outline-offset: -3px; background: #fffbeb; }
+  .tree-list { list-style: none; margin: 0.25rem 0; padding-left: 1rem; }
+  .tree-list > li { margin: 0.3rem 0; }
+  .tree-actions { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin-left: 0.3rem; }
+  .worked-step { border-left: 3px solid var(--border); padding: 0.25rem 0.6rem; margin: 0.4rem 0; }
+  .inline-actions { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  .lesson-progress { margin: 0.25rem 0 0.5rem; color: var(--muted); font-size: 0.95rem; }
+  .question-card { border-top: 2px solid var(--border); padding-top: 0.75rem; margin-top: 1rem; }
+  .question-card[data-submitted="true"] { background: var(--panel); padding: 0.75rem; border-radius: 0.4rem; }
+  .question-prompt { font-weight: 600; }
+  .answer-format { color: var(--muted); margin: 0.25rem 0; }
+  .state-summary { width: 100%; border-collapse: collapse; margin: 0.4rem 0; }
+  .state-summary caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+  .state-summary th, .state-summary td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; }
+  .context-ref { margin: 0.4rem 0; padding: 0.4rem 0.6rem; background: var(--panel); border-left: 4px solid var(--border); border-radius: 0.3rem; }
+  .context-ref h4 { margin: 0 0 0.2rem; }
+  .choice-row { margin: 0.3rem 0; }
+  .choice-row label { font-weight: 400; margin-left: 0.35rem; }
+  .question-field { margin: 0.5rem 0; }
+  .question-field > label { display: block; font-weight: 600; }
+  .dontknow-row { margin: 0.35rem 0; }
+  .dontknow-row label { margin-left: 0.35rem; }
+  .field-error { color: var(--blocked-ink); background: var(--blocked-bg); border: 1px solid var(--blocked-ink); border-radius: 0.3rem; padding: 0.35rem 0.5rem; font-weight: 600; }
+  [aria-invalid="true"] { border-color: var(--blocked-ink); }
+  .question-status { font-weight: 600; min-height: 1.5rem; }
+  .server-note { color: var(--muted); }
+  details.hint-details { margin: 0.5rem 0; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 0.35rem; }
+  details.hint-details summary { cursor: pointer; font-weight: 600; }
+  .question-actions { margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<main id="main" data-lesson-id="{{LESSON_ID}}" data-mode="step" data-step-index="0" data-step-id="{{FIRST_STEP_ID}}" data-state-digest="{{INITIAL_DIGEST}}" data-derived-outcome="{{INITIAL_OUTCOME}}">
+  <header class="lesson-header">
+    <p class="lesson-kicker">시각 교재 · {{LESSON_ID}}</p>
+    <h1>{{TITLE}}</h1>
+    <p id="lesson-progress" class="lesson-progress"></p>
+    <section aria-label="학습 목표">
+      <h2>학습 목표</h2>
+      {{OBJECTIVES_HTML}}
+    </section>
+  </header>
+
+  <div id="mode-banner" role="status" aria-live="polite">단계 안내 모드입니다. 화면을 멈추거나 직접 조작할 수 있습니다.</div>
+
+  <section data-region="scene" aria-labelledby="scene-heading">
+    <h2 id="scene-heading">장면</h2>
+    <div id="widget-region-scene" data-widget-region="scene"></div>
+  </section>
+
+  <section data-region="steps" aria-labelledby="steps-heading">
+    <h2 id="steps-heading">설명</h2>
+    <div class="step-controls" role="group" aria-label="단계와 탐색 조작">
+      <button type="button" class="secondary" data-action="prev">이전</button>
+      <button type="button" data-action="next">다음</button>
+      <button type="button" class="secondary" data-action="pause">일시정지</button>
+      <button type="button" class="secondary" data-action="resume">재개</button>
+      <button type="button" class="secondary" data-action="explore">직접 조작</button>
+      <button type="button" class="secondary" data-action="return-to-step">단계로 돌아가기</button>
+      <button type="button" class="secondary" data-action="reset">처음부터</button>
+    </div>
+    <h3 id="step-title">{{STEP0_TITLE}}</h3>
+    <p id="step-narration" class="step-narration" aria-live="polite">{{STEP0_NARRATION}}</p>
+    <p id="step-focus-note" class="step-focus"></p>
+    <div id="concepts-region" aria-label="개념과 예시">
+      {{CONCEPTS_HTML}}
+    </div>
+  </section>
+
+  <section data-region="controls" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">조작</h2>
+    <div id="widget-region-controls" data-widget-region="controls"></div>
+  </section>
+
+  <section data-region="panel" aria-labelledby="panel-heading">
+    <h2 id="panel-heading">보조</h2>
+    <div id="widget-region-panel" data-widget-region="panel"></div>
+    <h3>근거 자료</h3>
+    {{SOURCES_HTML}}
+  </section>
+
+  <section data-region="problem" aria-labelledby="problem-heading">
+    <h2 id="problem-heading">문제</h2>
+    <div id="problem-root"></div>
+  </section>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<script type="application/json" id="lesson-spec-data">{{LESSON_JSON}}</script>
+<script>
+{{WIDGETS_JS}}
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('lesson-spec-data');
+  var spec = JSON.parse(dataEl.textContent || '{}');
+  var main = document.getElementById('main');
+  var statusEl = document.getElementById('live-status');
+  var bannerEl = document.getElementById('mode-banner');
+  var stepTitleEl = document.getElementById('step-title');
+  var stepNarrationEl = document.getElementById('step-narration');
+  var focusNoteEl = document.getElementById('step-focus-note');
+  var registry = window.StudyWidgets || {};
+
+  var reducedMotion = false;
+  try {
+    reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  } catch (err) {
+    reducedMotion = false;
+  }
+
+  function makeEl(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      var keys = Object.keys(attrs);
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        var val = attrs[key];
+        if (val === undefined || val === null || val === false) continue;
+        if (key === 'className') node.className = String(val);
+        else if (key === 'textContent') node.textContent = String(val);
+        else if (val === true) node.setAttribute(key, '');
+        else node.setAttribute(key, String(val));
+      }
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function clone(v) {
+    return JSON.parse(JSON.stringify(v));
+  }
+
+  function stableStringify(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) {
+      var arr = [];
+      for (var i = 0; i < v.length; i++) arr.push(stableStringify(v[i]));
+      return '[' + arr.join(',') + ']';
+    }
+    var keys = Object.keys(v).sort();
+    var parts = [];
+    for (var k = 0; k < keys.length; k++) {
+      parts.push(JSON.stringify(keys[k]) + ':' + stableStringify(v[keys[k]]));
+    }
+    return '{' + parts.join(',') + '}';
+  }
+
+  function fnv1aHex(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+
+  function looseEq(a, b) {
+    if (typeof a === 'number' && typeof b === 'number') return a === b;
+    if (typeof a === 'string' && typeof b === 'number') return a === String(b);
+    if (typeof a === 'number' && typeof b === 'string') return String(a) === b;
+    return a === b;
+  }
+
+  function predTrue(pred, variables) {
+    if (!pred || typeof pred !== 'object') return false;
+    var op = pred.op;
+    if (op === 'always') return true;
+    if (op === 'all') return Array.isArray(pred.args) && pred.args.length > 0 && pred.args.every(function (p) { return predTrue(p, variables); });
+    if (op === 'any') return Array.isArray(pred.args) && pred.args.some(function (p) { return predTrue(p, variables); });
+    if (op === 'not') return !predTrue(pred.arg, variables);
+    if (op === 'eq' || op === 'in' || op === 'contains' || op === 'gt' || op === 'gte' || op === 'lt' || op === 'lte' || op === 'count') {
+      var subject = Object.prototype.hasOwnProperty.call(variables, pred.var) ? variables[pred.var] : undefined;
+      if (op === 'eq') return looseEq(subject, pred.value);
+      if (op === 'in') return Array.isArray(pred.values) && pred.values.some(function (v) { return looseEq(subject, v); });
+      if (op === 'contains') {
+        if (Array.isArray(subject)) return subject.some(function (v) { return looseEq(v, pred.value); });
+        if (typeof subject === 'string') return subject.indexOf(String(pred.value)) !== -1;
+        return false;
+      }
+      if (op === 'count') {
+        var n = Array.isArray(subject) ? subject.length : typeof subject === 'string' ? subject.length : 0;
+        if (typeof pred.eq === 'number' && n !== pred.eq) return false;
+        if (typeof pred.gte === 'number' && n < pred.gte) return false;
+        if (typeof pred.lte === 'number' && n > pred.lte) return false;
+        return true;
+      }
+      var a = Number(subject);
+      var b = Number(pred.value);
+      if (!isFinite(a) || !isFinite(b)) return false;
+      if (op === 'gt') return a > b;
+      if (op === 'gte') return a >= b;
+      if (op === 'lt') return a < b;
+      if (op === 'lte') return a <= b;
+    }
+    return false;
+  }
+
+  function derive(variables) {
+    var defs = (spec.stateModel && spec.stateModel.derived) || [];
+    var out = {};
+    for (var i = 0; i < defs.length; i++) {
+      var def = defs[i];
+      var chosen = null;
+      for (var r = 0; r < def.rules.length; r++) {
+        if (predTrue(def.rules[r].when, variables)) {
+          chosen = def.rules[r].outcome;
+          break;
+        }
+      }
+      if (!chosen) chosen = { id: 'none', label: '결과 없음', tone: 'neutral', explain: '' };
+      out[def.id] = { id: chosen.id, label: chosen.label, tone: chosen.tone, explain: chosen.explain || '' };
+    }
+    return out;
+  }
+
+  function digestOf(state) {
+    var derivedIds = {};
+    var keys = Object.keys(state.derived || {}).sort();
+    for (var i = 0; i < keys.length; i++) {
+      derivedIds[keys[i]] = state.derived[keys[i]] ? state.derived[keys[i]].id : null;
+    }
+    return fnv1aHex(stableStringify({ variables: state.variables || {}, view: state.view || {}, derived: derivedIds }));
+  }
+
+  function widgetOfType(type) {
+    var list = spec.widgets || [];
+    for (var i = 0; i < list.length; i++) if (list[i].type === type) return list[i];
+    return null;
+  }
+
+  function initialView() {
+    var fmt = spec.structure.type;
+    var i;
+    if (fmt === 'process') return { activeStep: spec.steps[0].id };
+    if (fmt === 'timeline') {
+      var tw = widgetOfType('timeline-board');
+      var events = tw && tw.props && Array.isArray(tw.props.events) ? tw.props.events : [];
+      return { cursor: events.length ? events[0].id : '' };
+    }
+    if (fmt === 'comparison') {
+      var cw = widgetOfType('comparison-matrix');
+      var options = cw && cw.props && Array.isArray(cw.props.options) ? cw.props.options : [];
+      var criteria = cw && cw.props && Array.isArray(cw.props.criteria) ? cw.props.criteria : [];
+      return { focusOption: options.length ? options[0].id : '', focusCriterion: criteria.length ? criteria[0].id : '' };
+    }
+    if (fmt === 'hierarchy') {
+      var hw = widgetOfType('hierarchy-tree');
+      var nodes = hw && hw.props && Array.isArray(hw.props.nodes) ? hw.props.nodes : [];
+      var root = null;
+      for (i = 0; i < nodes.length; i++) { if (!nodes[i].parent) { root = nodes[i]; break; } }
+      if (!root && nodes.length) root = nodes[0];
+      return { selectedNode: root ? root.id : '', expanded: root ? [root.id] : [] };
+    }
+    if (fmt === 'cycle') {
+      var cyw = widgetOfType('cycle-board');
+      var cnodes = cyw && cyw.props && Array.isArray(cyw.props.nodes) ? cyw.props.nodes : [];
+      return { activeNode: cnodes.length ? cnodes[0].id : '' };
+    }
+    if (fmt === 'worked_example') return { revealedStep: 0 };
+    return {};
+  }
+
+  function initialVars() {
+    var vars = {};
+    var defs = (spec.stateModel && spec.stateModel.variables) || [];
+    for (var i = 0; i < defs.length; i++) vars[defs[i].id] = clone(defs[i].initial);
+    return vars;
+  }
+
+  function varDef(id) {
+    var defs = (spec.stateModel && spec.stateModel.variables) || [];
+    for (var i = 0; i < defs.length; i++) if (defs[i].id === id) return defs[i];
+    return null;
+  }
+
+  function valueAllowed(def, value) {
+    if (!def) return false;
+    if (def.type === 'boolean') return typeof value === 'boolean';
+    if (def.type === 'number') {
+      if (typeof value !== 'number' || !isFinite(value)) return false;
+      if (typeof def.min === 'number' && value < def.min) return false;
+      if (typeof def.max === 'number' && value > def.max) return false;
+      return true;
+    }
+    if (def.type === 'string') return typeof value === 'string';
+    if (def.type === 'enum') return Array.isArray(def.values) && def.values.some(function (x) { return looseEq(x, value); });
+    if (def.type === 'set') {
+      if (!Array.isArray(value)) return false;
+      if (Array.isArray(def.values) && !value.every(function (x) { return def.values.some(function (v) { return looseEq(v, x); }); })) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function patchState(state, patch) {
+    if (!patch || typeof patch.target !== 'string') return;
+    if (patch.target.indexOf('var:') === 0) {
+      var id = patch.target.slice(4);
+      if (varDef(id)) state.variables[id] = clone(patch.value);
+    } else if (patch.target.indexOf('view:') === 0) {
+      state.view[patch.target.slice(5)] = clone(patch.value);
+    }
+  }
+
+  function stepStateAt(index) {
+    var vars = initialVars();
+    var view = clone(initialView());
+    var state = { variables: vars, view: view, derived: derive(vars) };
+    var upto = Math.min(index, spec.steps.length - 1);
+    for (var i = 0; i <= upto; i++) {
+      var patches = spec.steps[i].patch || [];
+      for (var j = 0; j < patches.length; j++) patchState(state, patches[j]);
+      state.derived = derive(state.variables);
+    }
+    return state;
+  }
+
+  // ---- runtime state ------------------------------------------------------
+  var mode = 'step';
+  var stepIndex = 0;
+  var currentState = stepStateAt(0);
+  var listeners = [];
+  var autoplayTimer = null;
+  var autoplayMs = 1500;
+
+  function announce(message) {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    statusEl.textContent = message || '';
+  }
+
+  function notify() {
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](currentState); } catch (err) { /* isolate widget failure */ }
+    }
+  }
+
+  function updateFrameAttrs() {
+    var step = spec.steps[stepIndex] || spec.steps[0];
+    main.setAttribute('data-mode', mode);
+    main.setAttribute('data-step-index', String(stepIndex));
+    main.setAttribute('data-step-id', step.id);
+    main.setAttribute('data-state-digest', digestOf(currentState));
+    var dkeys = Object.keys(currentState.derived || {});
+    var derivedVal = dkeys.length ? currentState.derived[dkeys[0]].id : '';
+    main.setAttribute('data-derived-outcome', derivedVal);
+  }
+
+  function updateStepText() {
+    var step = spec.steps[stepIndex] || spec.steps[0];
+    if (stepTitleEl) stepTitleEl.textContent = step.title;
+    if (stepNarrationEl) stepNarrationEl.textContent = step.narration;
+  }
+
+  function refLabel(id) {
+    var i;
+    var c = spec.concepts || [];
+    for (i = 0; i < c.length; i++) if (c[i].id === id) return c[i].title;
+    var v = (spec.stateModel && spec.stateModel.variables) || [];
+    for (i = 0; i < v.length; i++) if (v[i].id === id) return v[i].label;
+    var w = spec.widgets || [];
+    for (i = 0; i < w.length; i++) if (w[i].id === id) return w[i].label;
+    return id;
+  }
+
+  function applyFocus(focusIds) {
+    var old = document.querySelectorAll('[data-focus]');
+    for (var i = 0; i < old.length; i++) old[i].removeAttribute('data-focus');
+    var labels = [];
+    for (var f = 0; f < focusIds.length; f++) {
+      var id = focusIds[f];
+      labels.push(refLabel(id));
+      var nodes = document.querySelectorAll('[data-ref="' + id + '"]');
+      for (var n = 0; n < nodes.length; n++) nodes[n].setAttribute('data-focus', 'true');
+    }
+    if (focusNoteEl) {
+      focusNoteEl.textContent = labels.length ? '지금 볼 곳: ' + labels.join(', ') : '';
+    }
+  }
+
+  function updateModeUI() {
+    main.setAttribute('data-mode', mode);
+    if (bannerEl) {
+      if (mode === 'explore') bannerEl.textContent = '직접 조작 중입니다. 단계로 돌아가기를 누르면 단계 상태로 복원됩니다.';
+      else if (mode === 'paused') bannerEl.textContent = '일시정지되었습니다. 재개하거나 직접 조작할 수 있습니다.';
+      else bannerEl.textContent = '단계 안내 모드입니다. 화면을 멈추거나 직접 조작할 수 있습니다.';
+    }
+    var btnPrev = document.querySelector('[data-action="prev"]');
+    var btnNext = document.querySelector('[data-action="next"]');
+    var btnPause = document.querySelector('[data-action="pause"]');
+    var btnResume = document.querySelector('[data-action="resume"]');
+    var btnExplore = document.querySelector('[data-action="explore"]');
+    var btnReturn = document.querySelector('[data-action="return-to-step"]');
+    if (btnPrev) btnPrev.disabled = mode === 'explore' || stepIndex <= 0;
+    if (btnNext) btnNext.disabled = mode === 'explore' || stepIndex >= spec.steps.length - 1;
+    if (btnPause) btnPause.disabled = mode !== 'step';
+    if (btnResume) btnResume.disabled = !(mode === 'paused' || mode === 'explore');
+    if (btnExplore) btnExplore.disabled = mode === 'explore';
+    if (btnReturn) btnReturn.disabled = mode !== 'explore';
+  }
+
+  function renderAll() {
+    updateFrameAttrs();
+    updateStepText();
+    updateLessonProgress();
+    updateProblemStateSummaries();
+    updateModeUI();
+    notify();
+    var step = spec.steps[stepIndex] || spec.steps[0];
+    applyFocus((step && step.focus) || []);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer !== null) {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function startAutoplay() {
+    var want = !!(spec.runtime && spec.runtime.autoplay);
+    if (!want || reducedMotion || mode !== 'step' || spec.steps.length < 2) return;
+    stopAutoplay();
+    autoplayTimer = window.setInterval(function () {
+      if (mode !== 'step') { stopAutoplay(); return; }
+      if (stepIndex >= spec.steps.length - 1) { stopAutoplay(); return; }
+      stepIndex += 1;
+      currentState = stepStateAt(stepIndex);
+      renderAll();
+    }, autoplayMs);
+  }
+
+  function goToStep(index) {
+    if (mode === 'explore') return;
+    var next = Math.max(0, Math.min(index, spec.steps.length - 1));
+    stepIndex = next;
+    currentState = stepStateAt(stepIndex);
+    renderAll();
+  }
+
+  function enterExplore() {
+    if (mode === 'explore') return;
+    mode = 'explore';
+    stopAutoplay();
+    if (bannerEl) bannerEl.textContent = '직접 조작 중입니다. 단계로 돌아가기를 누르면 단계 상태로 복원됩니다.';
+    updateModeUI();
+    updateFrameAttrs();
+    announce('직접 조작 모드로 전환했습니다.');
+  }
+
+  function setMode(modeName) {
+    if (modeName === 'paused') {
+      if (mode !== 'step' && mode !== 'paused') return;
+      mode = 'paused';
+      stopAutoplay();
+      renderAll();
+      announce('일시정지했습니다.');
+      return;
+    }
+    if (modeName === 'step') {
+      stopAutoplay();
+      mode = 'step';
+      currentState = stepStateAt(stepIndex);
+      renderAll();
+      announce('단계 안내로 돌아왔습니다. 탐색 변경은 폐기되었습니다.');
+      startAutoplay();
+      return;
+    }
+    if (modeName === 'explore') {
+      enterExplore();
+    }
+  }
+
+  function resetAll() {
+    stopAutoplay();
+    mode = 'step';
+    stepIndex = 0;
+    currentState = stepStateAt(0);
+    renderAll();
+    announce('처음 상태로 되돌렸습니다.');
+    startAutoplay();
+  }
+
+  var store = {
+    getSpec: function () { return spec; },
+    getState: function () { return currentState; },
+    subscribe: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      listeners.push(fn);
+      return function () {
+        var idx = listeners.indexOf(fn);
+        if (idx >= 0) listeners.splice(idx, 1);
+      };
+    },
+    setVariable: function (id, value) {
+      var def = varDef(id);
+      if (!def || !valueAllowed(def, value)) return false;
+      enterExplore();
+      currentState.variables[id] = clone(value);
+      currentState.derived = derive(currentState.variables);
+      renderAll();
+      return true;
+    },
+    setView: function (key, value) {
+      if (!Object.prototype.hasOwnProperty.call(currentState.view, key)) return false;
+      enterExplore();
+      currentState.view[key] = clone(value);
+      renderAll();
+      return true;
+    },
+    requestStepId: function (id) {
+      var idx = -1;
+      for (var i = 0; i < spec.steps.length; i++) if (spec.steps[i].id === id) { idx = i; break; }
+      if (idx < 0) return;
+      if (mode === 'explore') {
+        if (Object.prototype.hasOwnProperty.call(currentState.view, 'activeStep')) {
+          currentState.view.activeStep = id;
+          renderAll();
+        }
+      } else {
+        goToStep(idx);
+      }
+    }
+  };
+
+  var ui = {
+    el: makeEl,
+    clear: clearNode,
+    interpolate: function (text, variables) {
+      return String(text === undefined || text === null ? '' : text).replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, function (full, key) {
+        return Object.prototype.hasOwnProperty.call(variables, key) ? String(variables[key]) : full;
+      });
+    },
+    formatValue: function (value) {
+      if (Array.isArray(value)) return value.length ? value.join(', ') : '없음';
+      if (typeof value === 'boolean') return value ? '예' : '아니요';
+      return String(value);
+    },
+    getVarDef: varDef,
+    widgetOfType: widgetOfType
+  };
+
+  // ---- problem / answer UI ------------------------------------------------
+  var problemRoot = document.getElementById('problem-root');
+  var lessonProgressEl = document.getElementById('lesson-progress');
+  var questionViews = [];
+
+  function updateLessonProgress() {
+    if (!lessonProgressEl) return;
+    var step = spec.steps[stepIndex] || spec.steps[0];
+    var endText = (spec.objectives && spec.objectives.length) ? spec.objectives[0] : spec.title;
+    var nextText = stepIndex < spec.steps.length - 1 ? spec.steps[stepIndex + 1].title : '마무리';
+    lessonProgressEl.textContent = '끝: ' + endText + ' · 지금: ' + (step ? step.title : '') + ' · 다음: ' + nextText;
+  }
+
+  function formatVarValue(def, value) {
+    var text = ui.formatValue(value);
+    if (def && def.unit) text += ' ' + def.unit;
+    return text;
+  }
+
+  function updateProblemStateSummaries() {
+    for (var i = 0; i < questionViews.length; i++) {
+      var cells = questionViews[i].stateCells || [];
+      for (var j = 0; j < cells.length; j++) {
+        var cell = cells[j];
+        var def = varDef(cell.varId);
+        if (!def) continue;
+        cell.el.textContent = formatVarValue(def, currentState.variables[cell.varId]);
+      }
+    }
+  }
+
+  function resolveContextRef(id) {
+    var i;
+    var srcs = spec.sourceRefs || [];
+    for (i = 0; i < srcs.length; i++) if (srcs[i].id === id) return { kind: 'source', data: srcs[i] };
+    var concepts = spec.concepts || [];
+    for (i = 0; i < concepts.length; i++) if (concepts[i].id === id) return { kind: 'concept', data: concepts[i] };
+    return null;
+  }
+
+  function configureServerMode() {
+    var serverMode = typeof window.StudySubmitAnswer === 'function';
+    if (main) main.setAttribute('data-submit-mode', serverMode ? 'server' : 'static');
+    for (var i = 0; i < questionViews.length; i++) {
+      var view = questionViews[i];
+      if (view.serverNote) view.serverNote.hidden = serverMode;
+      if (view.submitButton && !view.submitted) view.submitButton.disabled = !serverMode;
+    }
+  }
+
+  function renderProblemUI() {
+    if (!problemRoot) return;
+    clearNode(problemRoot);
+    questionViews = [];
+    var questions = spec.questions || [];
+    if (!questions.length) {
+      problemRoot.appendChild(makeEl('p', { className: 'muted' }, '이 교재에는 문제가 없습니다.'));
+      return;
+    }
+    for (var qi = 0; qi < questions.length; qi++) {
+      (function (q, index) {
+        var view = { question: q, hintViewed: false, submitted: false, stateCells: [], choiceInputs: [] };
+        var qid = q.id;
+        var article = makeEl('article', { className: 'question-card', 'data-question-id': qid, 'aria-labelledby': 'question-' + qid + '-title' });
+        view.article = article;
+        var title = makeEl('h3', { id: 'question-' + qid + '-title' }, '문제 ' + String(index + 1));
+        article.appendChild(title);
+
+        if (q.stateSummary && q.stateSummary.show && Array.isArray(q.stateSummary.variables) && q.stateSummary.variables.length) {
+          var table = makeEl('table', { className: 'state-summary' });
+          var caption = makeEl('caption', null, '현재 상태');
+          table.appendChild(caption);
+          var thead = makeEl('thead');
+          var headRow = makeEl('tr');
+          headRow.appendChild(makeEl('th', { scope: 'col' }, '항목'));
+          headRow.appendChild(makeEl('th', { scope: 'col' }, '현재 값'));
+          thead.appendChild(headRow);
+          table.appendChild(thead);
+          var tbody = makeEl('tbody');
+          for (var vi = 0; vi < q.stateSummary.variables.length; vi++) {
+            var varId = q.stateSummary.variables[vi];
+            var vdef = varDef(varId);
+            if (!vdef) continue;
+            var tr = makeEl('tr');
+            var th = makeEl('th', { scope: 'row' }, vdef.label);
+            var td = makeEl('td');
+            var valSpan = makeEl('span', { 'data-state-var': varId }, '');
+            td.appendChild(valSpan);
+            tr.appendChild(th);
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            view.stateCells.push({ varId: varId, el: valSpan });
+          }
+          table.appendChild(tbody);
+          article.appendChild(table);
+        }
+
+        if (Array.isArray(q.contextRefs) && q.contextRefs.length) {
+          for (var ci = 0; ci < q.contextRefs.length; ci++) {
+            var resolved = resolveContextRef(q.contextRefs[ci]);
+            if (!resolved) continue;
+            var refBox = makeEl('div', { className: 'context-ref', 'data-context-ref': q.contextRefs[ci] });
+            if (resolved.kind === 'source') {
+              var s = resolved.data;
+              refBox.appendChild(makeEl('h4', null, '원문·근거'));
+              refBox.appendChild(makeEl('p', null, s.label + ' (' + s.kind + ')'));
+              refBox.appendChild(makeEl('p', null, s.location));
+              if (s.excerpt) refBox.appendChild(makeEl('p', null, s.excerpt));
+              refBox.appendChild(makeEl('p', { className: 'muted' }, s.verified ? '확인됨' : '[확인 안 됨]'));
+            } else {
+              var cc = resolved.data;
+              refBox.appendChild(makeEl('h4', null, '개념: ' + cc.title));
+              refBox.appendChild(makeEl('p', null, cc.explanation));
+            }
+            article.appendChild(refBox);
+          }
+        }
+
+        article.appendChild(makeEl('p', { className: 'question-prompt', id: 'question-' + qid + '-prompt' }, q.prompt));
+        if (q.type === 'text' && q.answerFormat) {
+          article.appendChild(makeEl('p', { className: 'answer-format', id: 'question-' + qid + '-format-note' }, '답 형식: ' + q.answerFormat));
+        }
+
+        if (Array.isArray(q.hints) && q.hints.length) {
+          var details = makeEl('details', { className: 'hint-details' });
+          var summary = makeEl('summary', { 'aria-controls': 'question-' + qid + '-hints' }, '힌트 보기');
+          details.appendChild(summary);
+          var hintBody = makeEl('div', { id: 'question-' + qid + '-hints' });
+          for (var hi = 0; hi < q.hints.length; hi++) hintBody.appendChild(makeEl('p', null, q.hints[hi].text));
+          details.appendChild(hintBody);
+          details.addEventListener('toggle', function () { if (details.open) view.hintViewed = true; });
+          article.appendChild(details);
+        }
+
+        var form = makeEl('form', { className: 'question-form', 'data-question-form': qid, novalidate: true });
+        var errEl = makeEl('p', { className: 'field-error', id: 'question-' + qid + '-error', role: 'alert' }, '');
+        errEl.hidden = true;
+        view.errorEl = errEl;
+        var serverNote = makeEl('p', { className: 'server-note', id: 'question-' + qid + '-server-note' }, '답안 제출은 study-ui.mjs 로컬 서버로 열었을 때만 됩니다.');
+        view.serverNote = serverNote;
+
+        if (q.type === 'choice') {
+          var fs = makeEl('fieldset', { id: 'question-' + qid + '-choices' });
+          fs.appendChild(makeEl('legend', null, '선택지'));
+          view.choiceFieldset = fs;
+          var choices = Array.isArray(q.choices) ? q.choices : [];
+          for (var chi = 0; chi < choices.length; chi++) {
+            (function (choice) {
+              var row = makeEl('div', { className: 'choice-row' });
+              var id = 'question-' + qid + '-choice-' + choice.id;
+              var input = makeEl('input', { type: 'radio', id: id, name: 'question-' + qid + '-choice', value: choice.id, 'data-choice-id': choice.id });
+              var label = makeEl('label', { for: id }, choice.label);
+              row.appendChild(input);
+              row.appendChild(label);
+              fs.appendChild(row);
+              view.choiceInputs.push(input);
+            })(choices[chi]);
+          }
+          if (q.allowOther) {
+            var otherRow = makeEl('div', { className: 'choice-row' });
+            var otherId = 'question-' + qid + '-choice-other';
+            var otherRadio = makeEl('input', { type: 'radio', id: otherId, name: 'question-' + qid + '-choice', value: '__other__' });
+            var otherLabel = makeEl('label', { for: otherId }, '직접 입력');
+            var otherInput = makeEl('input', { type: 'text', id: 'question-' + qid + '-other', 'aria-label': '직접 입력 답안', maxlength: '4000' });
+            otherInput.disabled = true;
+            otherRadio.addEventListener('change', function () { otherInput.disabled = !otherRadio.checked; if (otherRadio.checked) otherInput.focus(); });
+            for (var ori = 0; ori < view.choiceInputs.length; ori++) {
+              view.choiceInputs[ori].addEventListener('change', function () { otherInput.disabled = true; });
+            }
+            view.choiceInputs.push(otherRadio);
+            otherRow.appendChild(otherRadio);
+            otherRow.appendChild(otherLabel);
+            otherRow.appendChild(otherInput);
+            fs.appendChild(otherRow);
+            view.otherRadio = otherRadio;
+            view.otherInput = otherInput;
+          }
+          if (q.allowDontKnow !== false) {
+            var dkRow = makeEl('div', { className: 'choice-row' });
+            var dkId = 'question-' + qid + '-choice-dontknow';
+            var dkInput = makeEl('input', { type: 'radio', id: dkId, name: 'question-' + qid + '-choice', value: '모름' });
+            var dkLabel = makeEl('label', { for: dkId }, '모름');
+            dkRow.appendChild(dkInput);
+            dkRow.appendChild(dkLabel);
+            fs.appendChild(dkRow);
+            view.choiceInputs.push(dkInput);
+          }
+          view.choiceInputs[0].setAttribute('aria-describedby', errEl.id);
+          form.appendChild(fs);
+        } else {
+          var fld = makeEl('div', { className: 'question-field' });
+          var textId = 'question-' + qid + '-text';
+          var textLabel = makeEl('label', { for: textId }, '답안');
+          var textarea = makeEl('textarea', { id: textId, name: 'question-' + qid + '-text', rows: '3', maxlength: '4000' });
+          if (q.type === 'text' && q.answerFormat) textarea.setAttribute('aria-describedby', 'question-' + qid + '-format-note');
+          fld.appendChild(textLabel);
+          fld.appendChild(textarea);
+          if (q.allowDontKnow !== false) {
+            var dkRow2 = makeEl('div', { className: 'dontknow-row' });
+            var dkBox = makeEl('input', { type: 'checkbox', id: 'question-' + qid + '-dontknow' });
+            var dkBoxLabel = makeEl('label', { for: 'question-' + qid + '-dontknow' }, '모름 (아직 답을 모르겠어요)');
+            dkBox.addEventListener('change', function () { textarea.disabled = !!dkBox.checked; });
+            dkRow2.appendChild(dkBox);
+            dkRow2.appendChild(dkBoxLabel);
+            fld.appendChild(dkRow2);
+            view.dontknowInput = dkBox;
+          }
+          view.textInput = textarea;
+          form.appendChild(fld);
+        }
+
+        var reasonField = makeEl('div', { className: 'question-field' });
+        var reasonId = 'question-' + qid + '-reason';
+        var reasonLabel = makeEl('label', { for: reasonId }, q.reasonPrompt || '이유를 한 줄로 적어 보세요.');
+        var reasonInput = makeEl('input', { type: 'text', id: reasonId, name: 'question-' + qid + '-reason', maxlength: '1000' });
+        reasonField.appendChild(reasonLabel);
+        reasonField.appendChild(reasonInput);
+        form.appendChild(reasonField);
+        view.reasonInput = reasonInput;
+
+        form.appendChild(serverNote);
+        form.appendChild(errEl);
+        var statusEl = makeEl('p', { className: 'question-status', id: 'question-' + qid + '-status', role: 'status', 'aria-live': 'polite' }, '');
+        view.statusEl = statusEl;
+        form.appendChild(statusEl);
+        var actions = makeEl('div', { className: 'question-actions' });
+        var submitBtn = makeEl('button', { type: 'submit', 'data-submit-question': qid, 'aria-describedby': serverNote.id }, '제출');
+        submitBtn.disabled = true;
+        view.submitButton = submitBtn;
+        actions.appendChild(submitBtn);
+        form.appendChild(actions);
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          handleQuestionSubmit(view);
+        });
+        article.appendChild(form);
+        problemRoot.appendChild(article);
+        questionViews.push(view);
+      })(questions[qi], qi);
+    }
+  }
+
+  function handleQuestionSubmit(view) {
+    var q = view.question;
+    var errEl = view.errorEl;
+    function clearErr() {
+      if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+      var invalid = view.article.querySelectorAll('[aria-invalid="true"]');
+      for (var i = 0; i < invalid.length; i++) invalid[i].removeAttribute('aria-invalid');
+    }
+    function fail(message, focusEl, fieldEl) {
+      if (errEl) { errEl.hidden = false; errEl.textContent = message; }
+      if (fieldEl) {
+        fieldEl.setAttribute('aria-invalid', 'true');
+        var desc = fieldEl.getAttribute('aria-describedby') || '';
+        if (errEl && desc.indexOf(errEl.id) === -1) fieldEl.setAttribute('aria-describedby', (desc ? desc + ' ' : '') + errEl.id);
+      }
+      if (view.statusEl) view.statusEl.textContent = '';
+      if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+      announce(message);
+    }
+    clearErr();
+    var value = '';
+    if (q.type === 'choice') {
+      var selected = null;
+      for (var i = 0; i < view.choiceInputs.length; i++) if (view.choiceInputs[i].checked) { selected = view.choiceInputs[i]; break; }
+      if (!selected) { fail('선택지를 하나 골라 주세요.', view.choiceInputs[0], view.choiceFieldset); return; }
+      if (selected.value === '__other__') {
+        var custom = view.otherInput ? String(view.otherInput.value || '').trim() : '';
+        if (!custom) { fail('직접 입력한 답을 적어 주세요.', view.otherInput, view.otherInput); return; }
+        value = custom;
+      } else {
+        value = selected.value;
+      }
+    } else {
+      if (view.dontknowInput && view.dontknowInput.checked) {
+        value = '모름';
+      } else {
+        var text = view.textInput ? String(view.textInput.value || '').trim() : '';
+        if (!text) { fail('답안을 입력하거나 모름을 선택해 주세요.', view.textInput, view.textInput); return; }
+        value = text;
+      }
+    }
+    if (value.length > 4000) { fail('답안은 4000자 이하로 적어 주세요.', view.textInput || view.choiceInputs[0], view.textInput || view.choiceFieldset); return; }
+    var reason = view.reasonInput ? String(view.reasonInput.value || '').trim() : '';
+    if (reason.length > 1000) { fail('이유는 1000자 이하로 적어 주세요.', view.reasonInput, view.reasonInput); return; }
+    var submitFn = window.StudySubmitAnswer;
+    if (typeof submitFn !== 'function') { fail('답안 제출은 study-ui.mjs 로컬 서버로 열었을 때만 됩니다.', view.submitButton, null); return; }
+    view.submitButton.disabled = true;
+    if (view.statusEl) view.statusEl.textContent = '제출 중…';
+    submitFn({ questionId: q.id, value: value, reason: reason, hintViewed: !!view.hintViewed }).then(function (res) {
+      if (res && res.ok) {
+        view.submitted = true;
+        view.article.setAttribute('data-submitted', 'true');
+        var controls = view.article.querySelectorAll('input, textarea, select, button');
+        for (var j = 0; j < controls.length; j++) controls[j].disabled = true;
+        if (view.statusEl) view.statusEl.textContent = '제출됨. 피드백은 별도로 생성됩니다.';
+        if (view.submitButton) view.submitButton.textContent = '제출됨';
+        announce('답안을 제출했습니다.');
+      } else {
+        var msg = (res && res.status === 409) ? '이미 사용한 제출입니다. 페이지를 새로 열어 다시 시도해 주세요.' : '제출하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        if (view.statusEl) view.statusEl.textContent = msg;
+        if (view.submitButton) view.submitButton.disabled = false;
+        announce(msg);
+      }
+    }, function () {
+      if (view.statusEl) view.statusEl.textContent = '제출하지 못했습니다. 로컬 서버를 확인해 주세요.';
+      if (view.submitButton) view.submitButton.disabled = false;
+      announce('제출하지 못했습니다.');
+    });
+  }
+
+
+  // ---- controls -----------------------------------------------------------
+  function bindAction(action, handler) {
+    var btns = document.querySelectorAll('[data-action="' + action + '"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', handler);
+    }
+  }
+  bindAction('prev', function () { if (mode !== 'explore' && stepIndex > 0) { stopAutoplay(); goToStep(stepIndex - 1); } });
+  bindAction('next', function () { if (mode !== 'explore' && stepIndex < spec.steps.length - 1) { stopAutoplay(); goToStep(stepIndex + 1); } });
+  bindAction('pause', function () { setMode('paused'); });
+  bindAction('resume', function () { setMode('step'); });
+  bindAction('explore', function () { setMode('explore'); });
+  bindAction('return-to-step', function () { if (mode === 'explore') setMode('step'); });
+  bindAction('reset', resetAll);
+
+  // ---- mount widgets ------------------------------------------------------
+  function mountWidgets() {
+    var widgets = spec.widgets || [];
+    for (var i = 0; i < widgets.length; i++) {
+      (function (widget) {
+        var regionEl = document.querySelector('[data-widget-region="' + widget.region + '"]');
+        if (!regionEl) return;
+        var slot = makeEl('div', { className: 'widget-slot' });
+        regionEl.appendChild(slot);
+        var factory = registry[widget.type];
+        if (typeof factory !== 'function') {
+          slot.appendChild(makeEl('p', { className: 'muted' }, '위젯을 표시할 수 없습니다: ' + widget.type));
+          return;
+        }
+        var ctx = {
+          root: slot,
+          spec: spec,
+          widget: widget,
+          store: store,
+          ui: ui,
+          requestPause: function () { if (mode === 'step') setMode('paused'); }
+        };
+        try {
+          factory(ctx);
+        } catch (err) {
+          clearNode(slot);
+          slot.appendChild(makeEl('p', { className: 'muted' }, '위젯을 표시할 수 없습니다: ' + widget.type));
+        }
+      })(widgets[i]);
+    }
+  }
+
+  renderProblemUI();
+  renderAll();
+  mountWidgets();
+  updateFrameAttrs();
+  renderAll();
+  configureServerMode();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', configureServerMode);
+  startAutoplay();
+  window.StudyLessonRuntime = {
+    getMode: function () { return mode; },
+    getStepIndex: function () { return stepIndex; },
+    getState: function () { return currentState; },
+    store: store
+  };
+})();
+</script>
+</body>
+</html>

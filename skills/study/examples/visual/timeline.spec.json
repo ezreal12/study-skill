@@ -1,0 +1,62 @@
+{
+  "specVersion": "1.0",
+  "lessonId": "timeline-demo",
+  "topic": "visual-demo",
+  "title": "시간선으로 보는 사건 전개",
+  "language": "ko",
+  "structure": {
+    "type": "timeline",
+    "rationale": "사건이 시간 순서대로 일어나며 앞선 사건이 뒤 사건의 조건이 되므로 시간선이 핵심이다."
+  },
+  "sourceRefs": [
+    {"id": "s1", "label": "사건 기록 예시", "kind": "textbook", "location": "sources/demo.md", "verified": true}
+  ],
+  "objectives": [
+    "사건의 시간 순서를 말할 수 있다.",
+    "특정 시점을 골라 그 시점의 사건과 의미를 설명할 수 있다."
+  ],
+  "audience": "novice",
+  "concepts": [
+    {
+      "id": "c1",
+      "title": "시간 순서",
+      "explanation": "시간선에서는 원인 사건이 결과 사건보다 앞에 놓이며 cursor가 현재 보고 있는 시점을 나타낸다.",
+      "sourceRefs": ["s1"],
+      "examplesMode": "standard",
+      "examples": {
+        "good": [
+          {"text": "씨앗을 심은 뒤에 싹이 난다", "reason": "심는 사건이 싹이 나는 사건보다 먼저 일어난다."},
+          {"text": "시험을 본 뒤에 결과가 발표된다", "reason": "결과 발표는 시험 이후 시점이다."}
+        ],
+        "wrong": [
+          {"text": "싹이 난 뒤에 씨앗을 심었다", "reason": "원인 사건의 순서가 뒤바뀌었다."},
+          {"text": "결과 발표가 시험보다 먼저 있었다", "reason": "결과는 시험 이후에 나온다."}
+        ]
+      }
+    }
+  ],
+  "stateModel": {"variables": [], "derived": []},
+  "steps": [
+    {"id": "st1", "title": "처음 시점", "narration": "시간선의 처음 시점에서는 첫 사건만 일어난 상태입니다.", "focus": ["c1"], "patch": [{"target": "view:cursor", "value": "e1"}]},
+    {"id": "st2", "title": "두 번째 시점", "narration": "다음 시점으로 옮기면 두 번째 사건이 현재 시점이 됩니다.", "focus": ["c1"], "patch": [{"target": "view:cursor", "value": "e2"}]},
+    {"id": "st3", "title": "마지막 시점", "narration": "마지막 시점에서는 결과 사건이 일어난 상태입니다.", "focus": ["c1"], "patch": [{"target": "view:cursor", "value": "e3"}]}
+  ],
+  "widgets": [
+    {
+      "id": "timeline",
+      "type": "timeline-board",
+      "region": "scene",
+      "label": "사건 시간선",
+      "bind": {"view": ["cursor"]},
+      "props": {
+        "events": [
+          {"id": "e1", "label": "문제 발견", "when": "1일차", "detail": "해결해야 할 문제를 처음 확인한 시점이다."},
+          {"id": "e2", "label": "원인 분석", "when": "2일차", "detail": "문제가 생긴 원인을 자료로 확인한 시점이다."},
+          {"id": "e3", "label": "해결 확인", "when": "3일차", "detail": "해결책을 적용하고 결과를 확인한 시점이다."}
+        ]
+      }
+    }
+  ],
+  "questions": [],
+  "accessibility": {"keyboard": true, "reducedMotion": true}
+}
